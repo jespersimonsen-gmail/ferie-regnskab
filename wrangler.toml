@@ -1,0 +1,13 @@
+name = "ferie-regnskab"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = ["/api/*"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "ferie-regnskab-db"
+database_id = "d5495b59-3c2e-435b-8a30-b06fecca118b"
