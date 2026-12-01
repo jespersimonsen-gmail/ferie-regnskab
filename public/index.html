@@ -3,1009 +3,2016 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#1b5e46" />
-  <title>Fælles Ferie & Afregning</title>
+  <title>Julen 2026 - Juleferie & Afregning</title>
   <style>
-    :root{
-      --bg:#f4f2eb;
-      --surface:#ffffff;
-      --surface-2:#f8f7f2;
-      --surface-3:#ece9df;
-      --text:#17211d;
-      --muted:#5a655f;
-      --border:#dce0d6;
-      --border-strong:#c6ccc0;
-      --accent:#1b5e46;
-      --accent-hover:#154a37;
-      --accent-soft:#e5f2ec;
-      --ok:#176638;
-      --ok-soft:#e3f5ea;
-      --warn:#8a5200;
-      --warn-soft:#fff3db;
-      --danger:#9e2a2b;
-      --danger-soft:#fdecec;
-      --shadow:0 1px 2px rgba(23,33,29,.05),0 6px 18px rgba(23,33,29,.04);
-      --radius:14px;
-      --radius-sm:9px;
+    :root {
+      --bg: #f6f4ef;
+      --surface: #ffffff;
+      --surface-alt: #efece4;
+      --text: #1c2421;
+      --muted: #5a6561;
+      --border: #dcd6c8;
+      --green: #173c2d;
+      --green-mid: #235742;
+      --green-soft: #e6f0ec;
+      --bordeaux: #7c2432;
+      --bordeaux-soft: #f7e9ec;
+      --gold: #9a6b16;
+      --gold-soft: #fbf3e2;
+      --radius: 12px;
+      --shadow: 0 2px 10px rgba(23, 60, 45, 0.06);
     }
-    *{box-sizing:border-box}
-    body{
-      margin:0;
-      font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
-      background:var(--bg);
-      color:var(--text);
-      line-height:1.45;
-      -webkit-font-smoothing:antialiased;
-    }
-    .container{max-width:1160px;margin:0 auto;padding:16px 14px 56px}
-    .card{
-      background:var(--surface);
-      border:1px solid var(--border);
-      border-radius:var(--radius);
-      padding:18px;
-      margin-bottom:14px;
-      box-shadow:var(--shadow);
-    }
-    .card-subtle{background:var(--surface-2)}
-    .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-    .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:12px}
-    h1{margin:0;font-size:1.38rem;letter-spacing:-0.015em}
-    h2{margin:0 0 8px 0;font-size:1.08rem;letter-spacing:-0.01em}
-    h3{margin:14px 0 6px 0;font-size:.96rem}
-    .muted{color:var(--muted);font-size:.88rem}
-    .small-muted{color:var(--muted);font-size:.78rem}
-    input,select,button,textarea{
-      font:inherit;
-      border-radius:var(--radius-sm);
-      border:1px solid var(--border-strong);
-      padding:8px 11px;
-      background:#fff;
-      color:var(--text);
-      transition:border-color .15s,background-color .15s;
-    }
-    input:focus,select:focus,textarea:focus{outline:2px solid rgba(27,94,70,.2);border-color:var(--accent)}
-    input[type="number"]{width:82px;text-align:right;font-variant-numeric:tabular-nums}
-    input[type="checkbox"]{width:18px;height:18px;accent-color:var(--accent);cursor:pointer}
-    button{cursor:pointer;background:var(--surface-2);font-weight:500}
-    button:hover{background:var(--surface-3)}
-    button.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
-    button.primary:hover{background:var(--accent-hover)}
-    button.danger{background:var(--danger-soft);color:var(--danger);border-color:#efc2c3}
-    button.ghost{background:transparent}
-    button.small{padding:5px 9px;font-size:.83rem}
 
-    .title-edit{
-      font-size:1.32rem;font-weight:700;border:1px solid transparent;
-      background:transparent;padding:2px 6px;margin:-2px -6px;width:100%;max-width:520px;
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 15px;
+      line-height: 1.45;
     }
-    .title-edit:hover,.title-edit:focus{background:#fff;border-color:var(--border-strong)}
 
-    .kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-top:12px}
-    .kpi{
-      background:var(--surface-2);
-      border:1px solid var(--border);
-      border-radius:11px;
-      padding:11px 13px;
+    button, input, select {
+      font-family: inherit;
+      font-size: 0.92rem;
     }
-    .kpi-label{font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
-    .kpi-val{font-size:1.15rem;font-weight:700;margin-top:2px;font-variant-numeric:tabular-nums}
 
-    .tabs-sticky{
-      position:sticky;top:0;z-index:25;
-      background:rgba(244,242,235,.94);
-      backdrop-filter:blur(8px);
-      padding:8px 0;
-      margin-bottom:14px;
-      border-bottom:1px solid var(--border);
-    }
-    .tabs{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
-    .tabs::-webkit-scrollbar{display:none}
-    .tab-btn{
-      white-space:nowrap;
-      border-radius:999px;
-      background:#fff;
-      border:1px solid var(--border-strong);
-      padding:7px 14px;
-      font-size:.9rem;
-    }
-    .tab-btn.active{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:600}
+    .hidden { display: none !important; }
 
-    .table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:11px;background:#fff}
-    table{width:100%;border-collapse:collapse;font-size:.89rem;font-variant-numeric:tabular-nums}
-    th,td{text-align:left;padding:8px 9px;border-bottom:1px solid var(--border);vertical-align:middle}
-    th{
-      background:var(--surface-2);
-      color:var(--muted);
-      font-size:.75rem;
-      text-transform:uppercase;
-      letter-spacing:.03em;
-      white-space:nowrap;
+    /* LOGIN SCREEN */
+    .login-wrap {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: linear-gradient(145deg, #173c2d 0%, #244f3d 55%, #4a1e26 100%);
     }
-    tbody tr:hover{background:#faf9f5}
-    tbody tr:last-child td{border-bottom:none}
+    .login-card {
+      background: var(--surface);
+      width: 100%;
+      max-width: 460px;
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25);
+    }
+    .login-badge {
+      display: inline-block;
+      background: var(--green-soft);
+      color: var(--green);
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .login-card h1 {
+      margin: 0 0 6px;
+      font-size: 1.5rem;
+      color: var(--green);
+    }
+    .login-card p {
+      margin: 0 0 20px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    .family-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .family-grid .family-btn:last-child {
+      grid-column: span 2;
+    }
+    .family-btn {
+      border: 2px solid var(--border);
+      background: var(--surface);
+      border-radius: 10px;
+      padding: 12px 14px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .family-btn:hover { border-color: var(--green-mid); }
+    .family-btn.selected {
+      border-color: var(--green);
+      background: var(--green-soft);
+      color: var(--green);
+    }
+    .field-group { margin-bottom: 14px; }
+    .field-group label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.85rem;
+      margin-bottom: 5px;
+      color: var(--text);
+    }
+    .input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+      color: var(--text);
+    }
+    .input:focus {
+      outline: 2px solid var(--green-mid);
+      border-color: var(--green);
+    }
+    .login-options {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .login-options label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      padding: 9px 14px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .btn-primary {
+      background: var(--green);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--green-mid); }
+    .btn-bordeaux {
+      background: var(--bordeaux);
+      color: #fff;
+    }
+    .btn-bordeaux:hover { opacity: 0.92; }
+    .btn-outline {
+      background: #fff;
+      border-color: var(--border);
+      color: var(--text);
+    }
+    .btn-outline:hover { background: var(--surface-alt); }
+    .btn-sm {
+      padding: 5px 10px;
+      font-size: 0.82rem;
+    }
+    .btn-full { width: 100%; padding: 12px; font-size: 1rem; }
+    .error-msg {
+      background: var(--bordeaux-soft);
+      color: var(--bordeaux);
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
 
-    .badge{
-      display:inline-flex;align-items:center;gap:4px;
-      padding:3px 9px;border-radius:999px;font-size:.76rem;font-weight:600;white-space:nowrap;
+    /* TOP HEADER (scrolls away naturally) */
+    .top-header {
+      background: var(--green);
+      color: #fff;
+      padding: 16px 20px;
     }
-    .badge.ok{background:var(--ok-soft);color:var(--ok)}
-    .badge.warn{background:var(--warn-soft);color:var(--warn)}
-    .badge.info{background:var(--accent-soft);color:var(--accent)}
-    .done{text-decoration:line-through;color:var(--muted)}
-    .pos{color:var(--ok);font-weight:600}
-    .neg{color:var(--danger);font-weight:600}
+    .header-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .brand-title {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .brand-sub {
+      font-size: 0.84rem;
+      color: #c8ded5;
+      margin-top: 2px;
+    }
+    .kpi-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .kpi-pill {
+      background: rgba(255, 255, 255, 0.11);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 10px;
+      padding: 7px 12px;
+    }
+    .kpi-pill span {
+      display: block;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #c8ded5;
+    }
+    .kpi-pill strong {
+      font-size: 1rem;
+      font-weight: 700;
+    }
+    .user-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(0, 0, 0, 0.22);
+      padding: 7px 12px;
+      border-radius: 10px;
+    }
+    .user-box .active-fam {
+      font-weight: 700;
+      color: #ffe3a8;
+    }
+    .btn-logout {
+      background: rgba(255, 255, 255, 0.15);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+    .btn-logout:hover { background: rgba(255, 255, 255, 0.25); }
 
-    .login-box{max-width:430px;margin:40px auto}
-    .err{background:var(--danger-soft);color:var(--danger);border-radius:9px;padding:8px 11px;font-size:.88rem;margin-top:10px}
-    .tx-list{list-style:none;padding:0;margin:8px 0 0 0;display:grid;gap:7px}
-    .tx-item{
-      display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;
-      background:var(--surface-2);border:1px solid var(--border);border-radius:10px;padding:10px 13px;
+    /* STICKY TAB BAR */
+    .sticky-tabs {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
     }
-    .split-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
-    .pill-group{display:flex;flex-wrap:wrap;gap:6px}
-    @media (max-width:640px){
-      .card{padding:14px}
-      h1{font-size:1.2rem}
-      input[type="number"]{width:70px;padding:6px 7px}
+    .tabs-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      overflow-x: auto;
+      padding: 0 12px;
+      gap: 4px;
+    }
+    .tab-btn {
+      background: transparent;
+      border: none;
+      border-bottom: 3px solid transparent;
+      padding: 13px 16px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .tab-btn:hover { color: var(--green); }
+    .tab-btn.active {
+      color: var(--green);
+      border-bottom-color: var(--bordeaux);
+      background: #faf9f6;
+    }
+    .tab-count {
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 0.75rem;
+      padding: 1px 7px;
+      border-radius: 999px;
+    }
+
+    /* MAIN CONTAINER */
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 20px 16px 60px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .card-title {
+      margin: 0;
+      font-size: 1.12rem;
+      color: var(--green);
+    }
+    .card-sub {
+      margin: 2px 0 0;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* GRID & FORMS */
+    .grid-5 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 12px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 16px;
+    }
+    .fam-summary-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      background: #fcfbf9;
+    }
+    .fam-summary-card h4 {
+      margin: 0 0 6px;
+      color: var(--green);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .fam-meta {
+      font-size: 0.83rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      margin-top: 4px;
+    }
+    .inline-form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .inline-form .input, .inline-form select {
+      width: auto;
+      flex: 1 1 140px;
+    }
+
+    /* TABLES */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 680px;
+      background: #fff;
+    }
+    th, td {
+      padding: 9px 11px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: middle;
+    }
+    th {
+      background: var(--surface-alt);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    tr:last-child td { border-bottom: none; }
+    tr.bought-row td {
+      background: #f4f8f6;
+      color: var(--muted);
+    }
+    tr.bought-row .item-name {
+      text-decoration: line-through;
+    }
+    .num { text-align: right; font-variant-numeric: tabular-nums; }
+    .cell-input {
+      width: 76px;
+      padding: 5px 7px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      text-align: right;
+      background: #fff;
+    }
+    .cell-input:focus {
+      outline: 2px solid var(--green-mid);
+      border-color: var(--green);
+    }
+    .cell-select {
+      padding: 5px 7px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: #fff;
+      font-size: 0.83rem;
+    }
+
+    /* BADGES */
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .badge-cal { background: var(--green-soft); color: var(--green); }
+    .badge-scale { background: var(--gold-soft); color: var(--gold); }
+    .badge-basis { background: var(--surface-alt); color: var(--muted); }
+    .badge-ok { background: #e2f5ea; color: #156338; }
+    .badge-warn { background: #fef2dc; color: #9a5b00; }
+    .badge-high { background: var(--bordeaux-soft); color: var(--bordeaux); }
+
+    /* FILTER CHIPS */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+      align-items: center;
+    }
+    .chip {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .chip.active {
+      background: var(--green);
+      color: #fff;
+      border-color: var(--green);
+    }
+
+    /* SETTLEMENT & TRANSFERS */
+    .transfer-item {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--bordeaux);
+      border-radius: 10px;
+      background: #fcfbf9;
+      margin-bottom: 10px;
+    }
+    .transfer-amount {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--bordeaux);
+      font-variant-numeric: tabular-nums;
+    }
+    .pos { color: #156338; font-weight: 700; }
+    .neg { color: var(--bordeaux); font-weight: 700; }
+    .zero { color: var(--green); font-weight: 700; }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      background: var(--green);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 10px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+      font-size: 0.88rem;
+      font-weight: 600;
+      z-index: 100;
+    }
+
+    @media (max-width: 640px) {
+      .family-grid { grid-template-columns: 1fr; }
+      .family-grid .family-btn:last-child { grid-column: span 1; }
+      .header-inner { flex-direction: column; align-items: flex-start; }
     }
   </style>
 </head>
 <body>
-<div id="app" class="container">Indlæser...</div>
-<script>
-const DEFAULT_FAMILIES = ["Vedbæk", "Ålborg", "Følle", "Hørsholm", "Lisbjerg"];
-const CATS = ["Ingen kategori", "Mad & Brød", "Drikkevarer", "Husholdning & Køkken", "Andet"];
-const SOURCES = [
-  { v: "fixed", l: "Fast antal" },
-  { v: "days", l: "Dage i madplan" },
-  { v: "breakfast", l: "Morgenmad" },
-  { v: "lunch", l: "Frokost" },
-  { v: "dinner", l: "Aftensmad" }
-];
-const RELIABILITY = [
-  { v: "erfaring", l: "Erfaringstal (2024)" },
-  { v: "estimat", l: "Skøn / buffer" },
-  { v: "fast", l: "Fast / talt op" }
-];
 
-function getProjectId() {
-  const p = new URLSearchParams(location.search).get("project");
-  return (p || localStorage.getItem("ferie_last_project") || "julen-2026").trim();
-}
+  <!-- LOGIN VIEW -->
+  <div id="login-view" class="login-wrap">
+    <div class="login-card">
+      <span class="login-badge">Julen 2026 · Fællesferie</span>
+      <h1>Log ind på ferieregnskabet</h1>
+      <p>Vælg din familie og indtast det fælles kodeord for at åbne deltagere, indkøb, madplan, Økonoma og afregning.</p>
 
-function setProjectId(id) {
-  const clean = (id || "julen-2026").trim().toLowerCase().replace(/[^a-z0-9æøå_-]+/g, "-").replace(/^-+|-+$/g, "") || "julen-2026";
-  localStorage.setItem("ferie_last_project", clean);
-  const url = new URL(location.href);
-  url.searchParams.set("project", clean);
-  history.replaceState({}, "", url);
-  return clean;
-}
+      <div id="login-error" class="error-msg hidden">Forkert kodeord. Prøv igen (kodeord: Fordeling).</div>
 
-function defaultState(projectId = "julen-2026") {
-  const isChristmas = projectId.includes("jul");
-  return {
-    tripTitle: isChristmas ? "Julen 2026 — Juleferie & Afregning" : `Fælles Tur — ${projectId}`,
-    referenceWeightedDays: 58,
-    weights: { adult: 1.0, olderKid: 0.75, youngerKid: 0.5, toddler: 0.0 },
-    activeTab: "overnatninger",
-    shoppingFilter: "Alle",
-    shoppingHideChecked: false,
-    notes: "",
-    participants: [
-      { id: "p1", name: "Vedbæk", nights: 4, adults: 2, olderKids: 2, youngerKids: 1, toddlers: 0, adjustment: 0, note: "" },
-      { id: "p2", name: "Ålborg", nights: 4, adults: 2, olderKids: 1, youngerKids: 1, toddlers: 0, adjustment: 0, note: "" },
-      { id: "p3", name: "Følle", nights: 4, adults: 2, olderKids: 0, youngerKids: 2, toddlers: 0, adjustment: 0, note: "" },
-      { id: "p4", name: "Hørsholm", nights: 4, adults: 2, olderKids: 1, youngerKids: 0, toddlers: 1, adjustment: 0, note: "" },
-      { id: "p5", name: "Lisbjerg", nights: 4, adults: 2, olderKids: 0, youngerKids: 1, toddlers: 0, adjustment: 0, note: "" }
-    ],
-    meals: [
-      { id: "m1", day: "Dag 1", type: "Aftensmad", title: "Juleaften", responsible: "Alle" },
-      { id: "m2", day: "Dag 2", type: "Morgenmad", title: "Morgenbord", responsible: "Vedbæk" },
-      { id: "m3", day: "Dag 2", type: "Frokost", title: "1. juledags frokost (buffet)", responsible: "Ålborg & Følle" },
-      { id: "m4", day: "Dag 2", type: "Aftensmad", title: "Pasta & nemt", responsible: "Hørsholm" },
-      { id: "m5", day: "Dag 3", type: "Morgenmad", title: "Morgenmad", responsible: "Lisbjerg" },
-      { id: "m6", day: "Dag 3", type: "Aftensmad", title: "Medister & kartofler", responsible: "Vedbæk" },
-      { id: "m7", day: "Dag 4", type: "Morgenmad", title: "Afrejsemorgenmad", responsible: "Alle" }
-    ],
-    okonoma: [
-      { id: "o1", name: "Rugbrød", unitLabel: "skiver", category: "Mad & Brød", mealSource: "lunch", unitPerFactor: 1.15, meals: 3, extra: 0, rawRef2024: 76, reliability: "erfaring" },
-      { id: "o2", name: "Smør", unitLabel: "g", category: "Mad & Brød", mealSource: "days", unitPerFactor: 19, meals: 4, extra: 0, rawRef2024: 1200, reliability: "erfaring" },
-      { id: "o3", name: "Boller", unitLabel: "stk.", category: "Mad & Brød", mealSource: "breakfast", unitPerFactor: 1.24, meals: 3, extra: 0, rawRef2024: 47, reliability: "erfaring" },
-      { id: "o4", name: "Pasta", unitLabel: "g", category: "Mad & Brød", mealSource: "fixed", unitPerFactor: 25.75, meals: 1, extra: 0, rawRef2024: 1650, reliability: "erfaring" },
-      { id: "o5", name: "Medister", unitLabel: "g", category: "Mad & Brød", mealSource: "fixed", unitPerFactor: 12.88, meals: 1, extra: 0, rawRef2024: 800, reliability: "erfaring" },
-      { id: "o6", name: "Sodavand", unitLabel: "stk.", category: "Drikkevarer", mealSource: "days", unitPerFactor: 1.03, meals: 4, extra: 0, rawRef2024: 61, reliability: "erfaring" },
-      { id: "o7", name: "Juice", unitLabel: "L", category: "Drikkevarer", mealSource: "breakfast", unitPerFactor: 0.15, meals: 3, extra: 0, rawRef2024: 8.5, reliability: "erfaring" },
-      { id: "o8", name: "Vin", unitLabel: "fl.", category: "Drikkevarer", mealSource: "dinner", unitPerFactor: 0.1, meals: 3, extra: 0, rawRef2024: 3, reliability: "estimat" },
-      { id: "o9", name: "Fløde", unitLabel: "dl", category: "Mad & Brød", mealSource: "dinner", unitPerFactor: 0.77, meals: 3, extra: 0, rawRef2024: 5, reliability: "estimat" }
-    ],
-    shopping: [
-      { id: "s1", name: "Rugbrød", qty: "76,5 skiver", category: "Mad & Brød", checked: false, source: "Økonoma", reliability: "erfaring" },
-      { id: "s2", name: "Smør", qty: "1.250 g", category: "Mad & Brød", checked: false, source: "Økonoma", reliability: "erfaring" },
-      { id: "s3", name: "Boller", qty: "81,6 stk.", category: "Mad & Brød", checked: false, source: "Økonoma", reliability: "erfaring" },
-      { id: "s4", name: "Pasta", qty: "1.700 g", category: "Mad & Brød", checked: false, source: "Økonoma", reliability: "erfaring" },
-      { id: "s5", name: "Medister", qty: "850 g", category: "Mad & Brød", checked: false, source: "Økonoma", reliability: "erfaring" },
-      { id: "s6", name: "Sodavand", qty: "68 stk.", category: "Drikkevarer", checked: false, source: "Økonoma", reliability: "erfaring" },
-      { id: "s7", name: "Juice", qty: "10,2 L", category: "Drikkevarer", checked: false, source: "Økonoma", reliability: "erfaring" },
-      { id: "s8", name: "Vin", qty: "6,8 fl.", category: "Drikkevarer", checked: false, source: "Økonoma", reliability: "estimat" },
-      { id: "s9", name: "Fløde", qty: "5,1 dl", category: "Mad & Brød", checked: false, source: "Økonoma", reliability: "estimat" },
-      { id: "s10", name: "Fryseposer", qty: "1 rl", category: "Husholdning & Køkken", checked: false, source: "Huskeliste", reliability: "fast" },
-      { id: "s11", name: "Affaldsposer", qty: "1 rl", category: "Husholdning & Køkken", checked: false, source: "Huskeliste", reliability: "fast" },
-      { id: "s12", name: "Affaldssække", qty: "1 rl", category: "Husholdning & Køkken", checked: false, source: "Huskeliste", reliability: "fast" },
-      { id: "s13", name: "Stanniol", qty: "1 rl", category: "Husholdning & Køkken", checked: false, source: "Huskeliste", reliability: "fast" },
-      { id: "s14", name: "Madfilm", qty: "1 rl", category: "Husholdning & Køkken", checked: false, source: "Huskeliste", reliability: "fast" },
-      { id: "s15", name: "Alubakker til under ænder", qty: "4 stk.", category: "Husholdning & Køkken", checked: false, source: "Huskeliste", reliability: "fast" },
-      { id: "s16", name: "Kaffefiltre", qty: "1 pk", category: "Husholdning & Køkken", checked: false, source: "Huskeliste", reliability: "fast" },
-      { id: "s17", name: "Groft salt / peber", qty: "1 sæt", category: "Mad & Brød", checked: false, source: "Huskeliste", reliability: "fast" },
-      { id: "s18", name: "Toiletpapir", qty: "1 pk", category: "Husholdning & Køkken", checked: false, source: "Huskeliste", reliability: "fast" },
-      { id: "s19", name: "Hvedemel", qty: "1 kg", category: "Mad & Brød", checked: false, source: "Huskeliste", reliability: "fast" },
-      { id: "s20", name: "Kanel", qty: "1 glas", category: "Mad & Brød", checked: false, source: "Huskeliste", reliability: "fast" },
-      { id: "s21", name: "Gær", qty: "2 pk", category: "Mad & Brød", checked: false, source: "Huskeliste", reliability: "fast" },
-      { id: "s22", name: "Sukker", qty: "1 kg", category: "Mad & Brød", checked: false, source: "Huskeliste", reliability: "fast" },
-      { id: "s23", name: "Neutral olie", qty: "1 fl.", category: "Mad & Brød", checked: false, source: "Huskeliste", reliability: "fast" },
-      { id: "s24", name: "Olivenolie", qty: "1 fl.", category: "Mad & Brød", checked: false, source: "Huskeliste", reliability: "fast" }
-    ],
-    expenses: [
-      { id: "e1", title: "Indkøb hos Rema/Netto", amount: 1850, paidBy: "Vedbæk", category: "Mad & Brød", splitMode: "weighted", customSplit: {} },
-      { id: "e2", title: "Ænder & flæskesteg", amount: 1420, paidBy: "Ålborg", category: "Mad & Brød", splitMode: "weighted", customSplit: {} }
-    ]
-  };
-}
+      <div class="field-group">
+        <label>1. Vælg din familie</label>
+        <div class="family-grid" id="login-family-grid"></div>
+      </div>
 
-const ui = {
-  projectId: getProjectId(),
-  projects: [],
-  user: null,
-  authChecked: false,
-  loginFamily: DEFAULT_FAMILIES[0],
-  loginPassword: "",
-  loginError: "",
-  state: defaultState(getProjectId()),
-  syncStatus: "Klar",
-  timer: null,
-  copyNotice: ""
-};
-
-const esc = s => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-const fmt = (n, d = 1) => Number(n || 0).toLocaleString("da-DK", { minimumFractionDigits: d, maximumFractionDigits: d });
-const kr = n => fmt(n, 2) + " kr.";
-
-async function api(path, opts = {}) {
-  const r = await fetch(path, {
-    credentials: "include",
-    headers: { "Content-Type": "application/json", ...(opts.headers || {}) },
-    ...opts
-  });
-  const data = await r.json().catch(() => ({}));
-  if (!r.ok) {
-    const e = new Error(data.error || ("HTTP " + r.status));
-    e.status = r.status;
-    throw e;
-  }
-  return data;
-}
-
-function getWeights() {
-  return { adult: 1.0, olderKid: 0.75, youngerKid: 0.5, toddler: 0.0, ...(ui.state.weights || {}) };
-}
-
-function factor(p) {
-  const wt = getWeights();
-  const w = (+p.adults || 0) * (+wt.adult || 0)
-          + (+p.olderKids || 0) * (+wt.olderKid || 0)
-          + (+p.youngerKids || 0) * (+wt.youngerKid || 0)
-          + (+p.toddlers || 0) * (+wt.toddler || 0);
-  return w * (+p.nights || 0);
-}
-
-function headcount(p) {
-  return (+p.adults || 0) + (+p.olderKids || 0) + (+p.youngerKids || 0) + (+p.toddlers || 0);
-}
-
-function totalWeighted() {
-  return ui.state.participants.reduce((a, p) => a + factor(p), 0);
-}
-
-function mealsFor(src) {
-  if (src === "days") return Math.max(1, new Set(ui.state.meals.map(m => (m.day || "").trim()).filter(Boolean)).size);
-  if (src === "breakfast") return Math.max(1, ui.state.meals.filter(m => m.type === "Morgenmad").length);
-  if (src === "lunch") return Math.max(1, ui.state.meals.filter(m => m.type === "Frokost").length);
-  if (src === "dinner") return Math.max(1, ui.state.meals.filter(m => m.type === "Aftensmad").length);
-  return null;
-}
-
-function okoCalc(it, tw) {
-  const mc = mealsFor(it.mealSource) ?? Math.max(0, +it.meals || 0);
-  const calcQty = tw * (+it.unitPerFactor || 0) * mc + (+it.extra || 0);
-  const ref = Math.max(1, +ui.state.referenceWeightedDays || 1);
-  const target = (+it.rawRef2024 || 0) * (tw / ref);
-  const diff = target > 0 ? ((calcQty - target) / target) * 100 : null;
-  return { mc, calcQty, target, diff };
-}
-
-function settlement() {
-  const participants = ui.state.participants;
-  const tw = totalWeighted();
-  const shareMap = {};
-  const paidMap = {};
-  participants.forEach(p => { shareMap[p.name] = 0; paidMap[p.name] = 0; });
-
-  let totExp = 0;
-  ui.state.expenses.forEach(e => {
-    const amt = +e.amount || 0;
-    totExp += amt;
-    if (paidMap[e.paidBy] !== undefined) paidMap[e.paidBy] += amt;
-
-    if (e.splitMode === "equal" && participants.length > 0) {
-      const each = amt / participants.length;
-      participants.forEach(p => { shareMap[p.name] += each; });
-    } else if (e.splitMode === "custom" && e.customSplit) {
-      const sumParts = participants.reduce((a, p) => a + Math.max(0, +e.customSplit[p.name] || 0), 0);
-      if (sumParts > 0) {
-        participants.forEach(p => {
-          shareMap[p.name] += amt * (Math.max(0, +e.customSplit[p.name] || 0) / sumParts);
-        });
-      } else if (tw > 0) {
-        participants.forEach(p => { shareMap[p.name] += (amt * factor(p)) / tw; });
-      }
-    } else {
-      if (tw > 0) {
-        participants.forEach(p => { shareMap[p.name] += (amt * factor(p)) / tw; });
-      }
-    }
-  });
-
-  const rows = participants.map(p => {
-    const f = factor(p);
-    const share = shareMap[p.name] || 0;
-    const paid = paidMap[p.name] || 0;
-    const adj = +p.adjustment || 0;
-    const net = paid - (share + adj);
-    return { name: p.name, f, share, paid, adj, net };
-  });
-
-  const deb = rows.filter(r => r.net < -0.005).map(r => ({ name: r.name, amt: -r.net })).sort((a, b) => b.amt - a.amt);
-  const cred = rows.filter(r => r.net > 0.005).map(r => ({ name: r.name, amt: r.net })).sort((a, b) => b.amt - a.amt);
-  const tx = [];
-  let i = 0, j = 0;
-  while (i < deb.length && j < cred.length) {
-    const a = Math.min(deb[i].amt, cred[j].amt);
-    if (a > 0.01) tx.push({ from: deb[i].name, to: cred[j].name, amt: a });
-    deb[i].amt -= a;
-    cred[j].amt -= a;
-    if (deb[i].amt <= 0.005) i++;
-    if (cred[j].amt <= 0.005) j++;
-  }
-  return { totExp, rows, tx, sumNet: rows.reduce((a, r) => a + r.net, 0) };
-}
-
-function save(now = false) {
-  try { localStorage.setItem("ferie_" + ui.projectId, JSON.stringify(ui.state)); } catch {}
-  if (!ui.user) return;
-  if (ui.timer) clearTimeout(ui.timer);
-  const run = async () => {
-    ui.syncStatus = "Gemmer i D1...";
-    const b = document.getElementById("sync");
-    if (b) b.textContent = ui.syncStatus;
-    try {
-      const res = await api("/api/state?projectId=" + encodeURIComponent(ui.projectId), {
-        method: "PUT",
-        body: JSON.stringify({ name: ui.state.tripTitle, state: ui.state })
-      });
-      ui.syncStatus = "Gemt i D1 (v" + res.version + " · " + res.updatedBy + ")";
-      refreshProjectList();
-    } catch (e) {
-      ui.syncStatus = e.status === 401 ? "Session udløbet" : "Fejl ved gem til D1";
-    }
-    const b2 = document.getElementById("sync");
-    if (b2) b2.textContent = ui.syncStatus;
-  };
-  if (now) run();
-  else ui.timer = setTimeout(run, 450);
-}
-
-async function refreshProjectList() {
-  try {
-    const data = await api("/api/projects");
-    if (Array.isArray(data.projects)) {
-      ui.projects = data.projects;
-      const sel = document.getElementById("projSelect");
-      if (sel) {
-        const ids = new Set(ui.projects.map(p => p.id));
-        const list = ids.has(ui.projectId) ? ui.projects : [{ id: ui.projectId, name: ui.state.tripTitle }, ...ui.projects];
-        sel.innerHTML = list.map(p => `<option value="${esc(p.id)}" ${p.id === ui.projectId ? "selected" : ""}>${esc(p.name || p.id)} (${esc(p.id)})</option>`).join("");
-      }
-    }
-  } catch {}
-}
-
-async function switchProject(newId) {
-  ui.projectId = setProjectId(newId);
-  ui.state = defaultState(ui.projectId);
-  await init();
-}
-
-async function init() {
-  try {
-    const me = await api("/api/me");
-    ui.user = me.family;
-  } catch {
-    ui.user = null;
-  }
-  ui.authChecked = true;
-  if (ui.user) {
-    ui.syncStatus = "Henter fra D1...";
-    render();
-    refreshProjectList();
-    try {
-      const rem = await api("/api/state?projectId=" + encodeURIComponent(ui.projectId));
-      if (rem.exists && rem.state) {
-        ui.state = { ...defaultState(ui.projectId), ...rem.state };
-        ui.syncStatus = "Synkroniseret (v" + rem.version + " · " + rem.updatedBy + ")";
-      } else {
-        try {
-          const c = JSON.parse(localStorage.getItem("ferie_" + ui.projectId));
-          if (c) ui.state = { ...defaultState(ui.projectId), ...c };
-        } catch {}
-        ui.syncStatus = "Nyt projekt · klar til D1";
-      }
-    } catch {
-      ui.syncStatus = "Kun lokal visning";
-    }
-  }
-  render();
-}
-
-function render() {
-  const root = document.getElementById("app");
-  if (!ui.authChecked) {
-    root.innerHTML = '<div class="card">Tjekker session...</div>';
-    return;
-  }
-  if (!ui.user) {
-    root.innerHTML = `<div class="card login-box">
-      <h2>Fælles Ferie &amp; Afregning</h2>
-      <p class="muted">Log ind for projektet <strong>${esc(ui.projectId)}</strong>.</p>
-      <form id="lf">
-        <div style="margin-bottom:10px">
-          <label class="small-muted" for="lfam">Familie / husstand</label>
-          <select id="lfam" style="width:100%;margin-top:4px">${DEFAULT_FAMILIES.map(f => `<option ${ui.loginFamily === f ? "selected" : ""}>${f}</option>`).join("")}</select>
+      <form id="login-form">
+        <div class="field-group">
+          <label for="login-password">2. Fælles kodeord</label>
+          <input id="login-password" type="password" class="input" placeholder="Indtast kodeord..." autocomplete="current-password" required />
         </div>
-        <div style="margin-bottom:12px">
-          <label class="small-muted" for="lpw">Fælles kodeord</label>
-          <input id="lpw" type="password" value="${esc(ui.loginPassword)}" placeholder="Indtast kodeord" style="width:100%;margin-top:4px" required />
+
+        <div class="login-options">
+          <label><input type="checkbox" id="toggle-pwd-vis" /> Vis kodeord</label>
+          <label><input type="checkbox" id="remember-family" checked /> Husk min familie</label>
         </div>
-        <button class="primary" style="width:100%">Log ind</button>
-        ${ui.loginError ? `<div class="err">${esc(ui.loginError)}</div>` : ""}
+
+        <button type="submit" class="btn btn-primary btn-full">Åbn Julen 2026</button>
       </form>
-    </div>`;
-    document.getElementById("lf").onsubmit = async e => {
-      e.preventDefault();
-      ui.loginFamily = document.getElementById("lfam").value;
-      ui.loginPassword = document.getElementById("lpw").value;
-      ui.loginError = "";
-      try {
-        await api("/api/login", { method: "POST", body: JSON.stringify({ family: ui.loginFamily, password: ui.loginPassword }) });
-        ui.loginPassword = "";
-        await init();
-      } catch (err) {
-        ui.loginError = err.message;
-        render();
-      }
-    };
-    return;
-  }
-
-  const tw = totalWeighted();
-  const wt = getWeights();
-  const totalPeople = ui.state.participants.reduce((a, p) => a + headcount(p), 0);
-  const checkedCount = ui.state.shopping.filter(x => x.checked).length;
-  const s = settlement();
-  const familyNames = ui.state.participants.map(p => p.name);
-
-  const ids = new Set(ui.projects.map(p => p.id));
-  const projectOptions = ids.has(ui.projectId)
-    ? ui.projects
-    : [{ id: ui.projectId, name: ui.state.tripTitle }, ...ui.projects];
-
-  const tabs = [
-    ["overnatninger", "Overnatninger & vægte"],
-    ["indkob", `Indkøbsliste (${checkedCount}/${ui.state.shopping.length})`],
-    ["madplan", `Madplan (${ui.state.meals.length})`],
-    ["okonoma", "Økonoma"],
-    ["afregning", "Afregning & udlæg"],
-    ["opsaetning", "Opsætning & eksport"]
-  ];
-
-  let body = "";
-  if (ui.state.activeTab === "overnatninger") {
-    body = `<div class="card">
-      <div class="top">
-        <div>
-          <h2>Overnatninger &amp; vægte</h2>
-          <p class="muted">Voksne = ${fmt(wt.adult, 2)} · Større børn = ${fmt(wt.olderKid, 2)} · Yngre børn = ${fmt(wt.youngerKid, 2)} · Småbørn = ${fmt(wt.toddler, 2)} (ganges med antal nætter).</p>
-        </div>
-        <button id="padd" class="small">+ Tilføj husstand</button>
-      </div>
-      <div class="kpi-grid">
-        <div class="kpi"><div class="kpi-label">Deltagere i alt</div><div class="kpi-val">${totalPeople} pers.</div></div>
-        <div class="kpi"><div class="kpi-label">Vægtede dage</div><div class="kpi-val">${fmt(tw, 2)}</div></div>
-        <div class="kpi"><div class="kpi-label">Samlede udlæg</div><div class="kpi-val">${kr(s.totExp)}</div></div>
-        <div class="kpi"><div class="kpi-label">Pris pr. vægtet dag</div><div class="kpi-val">${tw > 0 ? kr(s.totExp / tw) : "0,00 kr."}</div></div>
-      </div>
-      <div class="table-wrap" style="margin-top:14px">
-        <table>
-          <thead>
-            <tr><th>Husstand</th><th>Nætter</th><th>Voksne</th><th>Større</th><th>Yngre</th><th>Småbørn</th><th>Vægt</th><th>Modregn. (kr.)</th><th>Note</th><th></th></tr>
-          </thead>
-          <tbody>
-            ${ui.state.participants.map(p => `<tr data-pid="${p.id}">
-              <td><input class="pname" value="${esc(p.name)}" style="width:110px;font-weight:600"><div class="small-muted">${headcount(p)} pers.</div></td>
-              <td><input type="number" min="0" data-f="nights" value="${p.nights}"></td>
-              <td><input type="number" min="0" data-f="adults" value="${p.adults}"></td>
-              <td><input type="number" min="0" data-f="olderKids" value="${p.olderKids}"></td>
-              <td><input type="number" min="0" data-f="youngerKids" value="${p.youngerKids}"></td>
-              <td><input type="number" min="0" data-f="toddlers" value="${p.toddlers}"></td>
-              <td><strong>${fmt(factor(p), 2)}</strong></td>
-              <td><input type="number" step="10" data-f="adjustment" value="${p.adjustment}"></td>
-              <td><input class="pnote" value="${esc(p.note || "")}" placeholder="F.eks. ankommer sent" style="width:140px"></td>
-              <td>${ui.state.participants.length > 1 ? `<button class="small pdel">Slet</button>` : ""}</td>
-            </tr>`).join("")}
-          </tbody>
-        </table>
-      </div>
-    </div>`;
-  } else if (ui.state.activeTab === "indkob") {
-    const f = ui.state.shoppingFilter || "Alle";
-    const list = ui.state.shopping.filter(x => (f === "Alle" || x.category === f) && (!ui.state.shoppingHideChecked || !x.checked));
-    body = `<div class="card">
-      <div class="top">
-        <div>
-          <h2>Fælles indkøbsliste</h2>
-          <p class="muted">${checkedCount} af ${ui.state.shopping.length} varer er krydset af.</p>
-        </div>
-        <div class="row">
-          <label class="row small-muted" style="gap:5px"><input id="shide" type="checkbox" ${ui.state.shoppingHideChecked ? "checked" : ""}> Skjul købte</label>
-          <select id="sfilt">
-            <option ${f === "Alle" ? "selected" : ""}>Alle</option>
-            ${CATS.map(c => `<option ${f === c ? "selected" : ""}>${c}</option>`).join("")}
-          </select>
-          ${checkedCount > 0 ? `<button id="sclear" class="small">Fjern afkrydsede</button>` : ""}
-        </div>
-      </div>
-      <form id="sadd" class="row" style="margin:12px 0">
-        <input id="sname" type="text" placeholder="Ny vare..." required style="flex:1;min-width:160px">
-        <input id="sqty" type="text" placeholder="Mængde (f.eks. 2 pk)" style="width:135px">
-        <select id="scat">${CATS.map(c => `<option ${c === "Ingen kategori" ? "selected" : ""}>${c}</option>`).join("")}</select>
-        <select id="srel">${RELIABILITY.map(r => `<option value="${r.v}" ${r.v === "fast" ? "selected" : ""}>${r.l}</option>`).join("")}</select>
-        <button class="primary">Tilføj vare</button>
-      </form>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr><th style="width:52px">Købt</th><th>Vare</th><th>Mængde</th><th>Kategori</th><th>Sikkerhed</th><th style="width:70px"></th></tr>
-          </thead>
-          <tbody>
-            ${list.map(x => {
-              const rel = x.reliability || "fast";
-              const relObj = RELIABILITY.find(r => r.v === rel) || RELIABILITY[2];
-              return `<tr data-sid="${x.id}">
-                <td><input type="checkbox" class="sck" ${x.checked ? "checked" : ""}></td>
-                <td class="${x.checked ? "done" : ""}"><strong>${esc(x.name)}</strong>${x.source ? `<div class="small-muted">${esc(x.source)}</div>` : ""}</td>
-                <td><input class="sqty-edit" value="${esc(x.qty)}" style="width:105px"></td>
-                <td><select class="scat">${CATS.map(c => `<option ${x.category === c ? "selected" : ""}>${c}</option>`).join("")}</select></td>
-                <td><span class="badge ${rel === "erfaring" ? "ok" : (rel === "estimat" ? "warn" : "info")}">${esc(relObj.l)}</span></td>
-                <td><button class="small sdel">Slet</button></td>
-              </tr>`;
-            }).join("")}
-          </tbody>
-        </table>
-      </div>
-    </div>`;
-  } else if (ui.state.activeTab === "madplan") {
-    body = `<div class="card">
-      <div class="top">
-        <div>
-          <h2>Madplan &amp; ansvar</h2>
-          <p class="muted">Antal dage, morgenmad, frokost og aftensmad kobles automatisk til Økonoma-beregneren.</p>
-        </div>
-        <button id="madd" class="primary">+ Tilføj måltid</button>
-      </div>
-      <div class="table-wrap" style="margin-top:12px">
-        <table>
-          <thead>
-            <tr><th>Dag</th><th>Måltid</th><th>Ret / menu</th><th>Ansvarlig</th><th style="width:70px"></th></tr>
-          </thead>
-          <tbody>
-            ${ui.state.meals.map(m => `<tr data-mid="${m.id}">
-              <td><input class="mday" value="${esc(m.day)}" style="width:95px"></td>
-              <td><select class="mtype">${["Morgenmad", "Frokost", "Aftensmad"].map(t => `<option ${m.type === t ? "selected" : ""}>${t}</option>`).join("")}</select></td>
-              <td><input class="mtitle" value="${esc(m.title)}" style="width:100%;min-width:180px"></td>
-              <td><input class="mresp" value="${esc(m.responsible || "")}" placeholder="Husstand" style="width:130px"></td>
-              <td><button class="small mdel">Slet</button></td>
-            </tr>`).join("")}
-          </tbody>
-        </table>
-      </div>
-    </div>`;
-  } else if (ui.state.activeTab === "okonoma") {
-    body = `<div class="card">
-      <div class="top">
-        <div>
-          <h2>Økonoma (vægtede dage: ${fmt(tw, 2)})</h2>
-          <p class="muted">Skalerer mængder ud fra vægtede dage og måltidsantal og sammenligner med 2024-erfaringstal.</p>
-        </div>
-        <div class="row">
-          <label class="muted" for="oref">Ref. (2024):</label>
-          <input id="oref" type="number" min="1" value="${ui.state.referenceWeightedDays}">
-          <button id="oadd" class="small">+ Ny økonoma-vare</button>
-          <button id="osync" class="primary">Opdater indkøb</button>
-        </div>
-      </div>
-      <div class="table-wrap" style="margin-top:12px">
-        <table>
-          <thead>
-            <tr><th>Vare</th><th>Kilde</th><th>Enhed/fakt.</th><th>Måltider</th><th>Ekstra</th><th>Beregnet</th><th>2024</th><th>Skaleret</th><th>Afv.</th><th>Tilpas</th><th></th></tr>
-          </thead>
-          <tbody>
-            ${ui.state.okonoma.map(it => {
-              const c = okoCalc(it, tw);
-              const locked = it.mealSource !== "fixed";
-              const dTxt = c.diff === null ? "—" : (c.diff >= 0 ? "+" : "") + Math.round(c.diff) + "%";
-              return `<tr data-oid="${it.id}">
-                <td><strong>${esc(it.name)}</strong><div class="small-muted">${esc(it.unitLabel)}</div></td>
-                <td><select class="osrc">${SOURCES.map(s => `<option value="${s.v}" ${it.mealSource === s.v ? "selected" : ""}>${s.l}</option>`).join("")}</select></td>
-                <td><input type="number" step="0.01" class="ounit" value="${it.unitPerFactor}"></td>
-                <td><input type="number" min="0" class="omeals" value="${c.mc}" ${locked ? "disabled" : ""}></td>
-                <td><input type="number" step="0.5" class="oext" value="${it.extra}"></td>
-                <td><strong>${fmt(c.calcQty, 1)}</strong></td>
-                <td><input type="number" min="0" step="0.5" class="oraw" value="${it.rawRef2024}"></td>
-                <td>${fmt(c.target, 1)}</td>
-                <td><span class="badge ${c.diff !== null && Math.abs(c.diff) <= 15 ? "ok" : "warn"}">${dTxt}</span></td>
-                <td><button class="small ofit" title="Tilpas enhed til 2024-skala">≈</button></td>
-                <td><button class="small odel">Slet</button></td>
-              </tr>`;
-            }).join("")}
-          </tbody>
-        </table>
-      </div>
-    </div>`;
-  } else if (ui.state.activeTab === "afregning") {
-    body = `<div class="card">
-      <h2>Registrer udlæg (${kr(s.totExp)})</h2>
-      <form id="eadd" class="row" style="margin-bottom:12px">
-        <input id="etitle" type="text" placeholder="Beskrivelse (f.eks. Indkøb i Netto)" required style="flex:1;min-width:170px">
-        <input id="eamt" type="number" min="0" step="0.01" placeholder="Beløb (kr.)" style="width:115px" required>
-        <select id="epaid">${familyNames.map(n => `<option ${n === ui.user ? "selected" : ""}>${esc(n)}</option>`).join("")}</select>
-        <select id="esplit">
-          <option value="weighted">Fordel efter vægt</option>
-          <option value="equal">Del ligeligt (pr. husstand)</option>
-        </select>
-        <button class="primary">Tilføj udlæg</button>
-      </form>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr><th>Udlæg</th><th>Betalt af</th><th>Fordeling</th><th>Beløb</th><th style="width:70px"></th></tr>
-          </thead>
-          <tbody>
-            ${ui.state.expenses.map(e => `<tr data-eid="${e.id}">
-              <td><strong>${esc(e.title)}</strong></td>
-              <td><select class="epaid-edit">${familyNames.map(n => `<option ${e.paidBy === n ? "selected" : ""}>${esc(n)}</option>`).join("")}</select></td>
-              <td><select class="esplit-edit">
-                <option value="weighted" ${(e.splitMode || "weighted") === "weighted" ? "selected" : ""}>Efter vægt</option>
-                <option value="equal" ${e.splitMode === "equal" ? "selected" : ""}>Ligeligt</option>
-              </select></td>
-              <td><strong>${kr(e.amount)}</strong></td>
-              <td><button class="small edel">Slet</button></td>
-            </tr>`).join("")}
-          </tbody>
-        </table>
-      </div>
-    </div>
-    <div class="card">
-      <div class="top">
-        <h2>Afregning &amp; saldo</h2>
-        <span class="badge ${Math.abs(s.sumNet) < 0.05 ? "ok" : "warn"}">Zero-sum kontrol: ${kr(s.sumNet)}</span>
-      </div>
-      <div class="table-wrap" style="margin-top:8px">
-        <table>
-          <thead>
-            <tr><th>Husstand</th><th>Vægt</th><th>Betalt</th><th>Andel</th><th>Modregn.</th><th>Saldo</th></tr>
-          </thead>
-          <tbody>
-            ${s.rows.map(r => `<tr>
-              <td><strong>${esc(r.name)}</strong></td>
-              <td>${fmt(r.f, 2)}</td>
-              <td>${kr(r.paid)}</td>
-              <td>${kr(r.share)}</td>
-              <td>${kr(r.adj)}</td>
-              <td class="${r.net >= 0.005 ? "pos" : (r.net < -0.005 ? "neg" : "")}">${r.net >= 0 ? "+" : ""}${kr(r.net)}</td>
-            </tr>`).join("")}
-          </tbody>
-        </table>
-      </div>
-      <div class="top" style="margin-top:14px">
-        <h3 style="margin:0">MobilePay / overførsler</h3>
-        <button id="copytx" class="small">Kopiér afregningstekst</button>
-      </div>
-      ${ui.copyNotice ? `<p class="small-muted" style="color:var(--ok)">${esc(ui.copyNotice)}</p>` : ""}
-      ${s.tx.length
-        ? `<ul class="tx-list">${s.tx.map(t => `<li class="tx-item"><span><strong>${esc(t.from)}</strong> betaler til <strong>${esc(t.to)}</strong></span><strong>${kr(t.amt)}</strong></li>`).join("")}</ul>`
-        : `<p class="muted">Ingen overførsler nødvendige — alle er i nul.</p>`}
-    </div>`;
-  } else {
-    body = `<div class="split-grid">
-      <div class="card">
-        <h2>Aldersvægte for fordeling</h2>
-        <p class="muted">Juster hvor meget hver aldersgruppe vægter pr. overnatning i dette projekt.</p>
-        <div class="row" style="margin-top:10px">
-          <label class="small-muted">Voksen <input type="number" step="0.05" min="0" id="wadult" value="${wt.adult}"></label>
-          <label class="small-muted">Større barn <input type="number" step="0.05" min="0" id="wolder" value="${wt.olderKid}"></label>
-          <label class="small-muted">Yngre barn <input type="number" step="0.05" min="0" id="wyounger" value="${wt.youngerKid}"></label>
-          <label class="small-muted">Småbarn <input type="number" step="0.05" min="0" id="wtoddler" value="${wt.toddler}"></label>
-        </div>
-      </div>
-      <div class="card">
-        <h2>Nyt ferie- eller festprojekt</h2>
-        <p class="muted">Opret et separat projekt i databasen (f.eks. <code>skiferie-2027</code> eller <code>paaske-2027</code>) med egen indkøbsliste og afregning.</p>
-        <form id="newprojform" class="row" style="margin-top:10px">
-          <input id="newprojid" type="text" placeholder="f.eks. skiferie-2027" required style="flex:1;min-width:160px">
-          <button class="primary">Opret &amp; åbn</button>
-        </form>
-      </div>
-    </div>
-    <div class="card">
-      <h2>Fælles noter &amp; eksport</h2>
-      <textarea id="tripnotes" rows="3" placeholder="Praktiske noter til alle familier (f.eks. nøgleboks, sengetøj, ankomsttid)..." style="width:100%;margin-bottom:10px">${esc(ui.state.notes || "")}</textarea>
-      <div class="row">
-        <button id="expjson" class="small">Download JSON-backup</button>
-        <button id="resetproj" class="small danger">Nulstil dette projekt til standard</button>
-      </div>
-    </div>`;
-  }
-
-  root.innerHTML = `<div class="card">
-    <div class="top">
-      <div style="flex:1;min-width:240px">
-        <input id="triptitle" class="title-edit" value="${esc(ui.state.tripTitle)}" aria-label="Projekttitel" />
-        <div class="row" style="margin-top:6px">
-          <span class="muted">Bruger: <strong>${esc(ui.user)}</strong></span>
-          <span class="muted">· Projekt:</span>
-          <select id="projSelect" class="small">${projectOptions.map(p => `<option value="${esc(p.id)}" ${p.id === ui.projectId ? "selected" : ""}>${esc(p.name || p.id)} (${esc(p.id)})</option>`).join("")}</select>
-        </div>
-      </div>
-      <div class="row">
-        <span id="sync" class="badge info">${esc(ui.syncStatus)}</span>
-        <button id="savebtn" class="small">Gem nu</button>
-        <button id="outbtn" class="small ghost">Log ud</button>
-      </div>
     </div>
   </div>
-  <div class="tabs-sticky">
-    <div class="tabs">${tabs.map(([id, lbl]) => `<button class="tab-btn ${ui.state.activeTab === id ? "active" : ""}" data-tab="${id}">${lbl}</button>`).join("")}</div>
+
+  <!-- MAIN APP VIEW -->
+  <div id="app-view" class="hidden">
+    <!-- Top Header (Scrolls away when scrolling down) -->
+    <header class="top-header">
+      <div class="header-inner">
+        <div>
+          <h1 class="brand-title">🎄 Julen 2026 — Juleferie & Afregning</h1>
+          <div class="brand-sub">Fælles planlægning, Økonoma-kalibrering & MobilePay-udligning</div>
+        </div>
+
+        <div class="kpi-strip">
+          <div class="kpi-pill">
+            <span>Vægtede mandedage</span>
+            <strong id="kpi-days">0,0</strong>
+          </div>
+          <div class="kpi-pill">
+            <span>Samlede udgifter</span>
+            <strong id="kpi-total">0,00 kr.</strong>
+          </div>
+          <div class="kpi-pill">
+            <span>Pris pr. mandedag</span>
+            <strong id="kpi-per-day">0,00 kr.</strong>
+          </div>
+        </div>
+
+        <div class="user-box">
+          <div>
+            <div style="font-size:0.72rem; color:#c8ded5;">Logget ind som</div>
+            <div class="active-fam" id="header-family-name">Vedbæk</div>
+          </div>
+          <button type="button" class="btn-logout" id="logout-btn">Log ud</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Sticky Tab Bar (Remains fixed at top on scroll) -->
+    <nav class="sticky-tabs" aria-label="Hovedmenu">
+      <div class="tabs-inner" id="tab-bar">
+        <button type="button" class="tab-btn active" data-tab="participants">1. Overnatninger & Deltagere</button>
+        <button type="button" class="tab-btn" data-tab="shopping">2. Indkøbsliste <span class="tab-count" id="tab-shop-count">0</span></button>
+        <button type="button" class="tab-btn" data-tab="mealplan">3. Madplan <span class="tab-count" id="tab-meal-count">0</span></button>
+        <button type="button" class="tab-btn" data-tab="okonoma">4. Økonoma</button>
+        <button type="button" class="tab-btn" data-tab="settlement">5. Afregning & MobilePay</button>
+      </div>
+    </nav>
+
+    <main class="container">
+      <!-- TAB 1: OVERNATNINGER & DELTAGERE -->
+      <section id="tab-participants" class="tab-panel">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Familieoversigt & Fordelingsnøgle</h2>
+              <p class="card-sub">Aldersvægte: Voksen = 1,00 · Større barn = 0,75 · Mindre barn = 0,50 · Småbarn = 0,00</p>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" id="reset-demo-btn">Nulstil til standarddata</button>
+          </div>
+          <div class="grid-5" id="family-summary-grid"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Deltagere & Overnatninger</h2>
+              <p class="card-sub">Ret aldersgruppe eller antal overnatninger direkte — vægtede mandedage og Økonoma opdateres straks.</p>
+            </div>
+          </div>
+
+          <form id="add-participant-form" class="inline-form" style="margin-bottom:14px;">
+            <input type="text" id="p-name" class="input" placeholder="Navn på deltager..." required />
+            <select id="p-family" class="input"></select>
+            <select id="p-role" class="input">
+              <option value="adult">Voksen (1,0)</option>
+              <option value="older">Større barn (0,75)</option>
+              <option value="younger">Mindre barn (0,5)</option>
+              <option value="toddler">Småbarn (0,0)</option>
+            </select>
+            <input type="number" id="p-nights" class="input" min="0" max="14" step="1" value="4" placeholder="Nætter" required />
+            <button type="submit" class="btn btn-primary">+ Tilføj deltager</button>
+          </form>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Navn</th>
+                  <th>Familie</th>
+                  <th>Aldersgruppe</th>
+                  <th class="num">Vægt</th>
+                  <th class="num">Overnatninger</th>
+                  <th class="num">Vægtede mandedage</th>
+                  <th class="num">Handling</th>
+                </tr>
+              </thead>
+              <tbody id="participants-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: INDKØBSLISTE -->
+      <section id="tab-shopping" class="tab-panel hidden">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Fælles Indkøbsliste</h2>
+              <p class="card-sub">Indeholder de 9 kalibrerede Økonoma-varer og de 15 basisvarer fra Måltider. Nye varer starter uden forvalgt kategori.</p>
+            </div>
+            <div id="shopping-progress" style="font-weight:700; color:var(--green);"></div>
+          </div>
+
+          <form id="add-shopping-form" class="inline-form" style="margin-bottom:14px;">
+            <input type="text" id="s-name" class="input" placeholder="Ny vare..." required />
+            <select id="s-cat" class="input">
+              <option value="Ingen kategori" selected>Ingen kategori</option>
+              <option value="Økonoma-varer">Økonoma-varer</option>
+              <option value="Basis & Kolonial">Basis & Kolonial</option>
+              <option value="Drikkevarer">Drikkevarer</option>
+              <option value="Kød & Mejeri">Kød & Mejeri</option>
+            </select>
+            <input type="number" id="s-qty" class="input" step="0.1" min="0" value="1" placeholder="Mængde" required />
+            <input type="text" id="s-unit" class="input" value="stk" placeholder="Enhed (stk, kg, L...)" required />
+            <select id="s-buyer" class="input"></select>
+            <button type="submit" class="btn btn-primary">+ Tilføj vare</button>
+          </form>
+
+          <div class="filter-bar" id="shopping-filters"></div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:42px;">Købt</th>
+                  <th>Vare</th>
+                  <th>Kategori</th>
+                  <th>Troværdighed</th>
+                  <th class="num">Mængde</th>
+                  <th>Enhed</th>
+                  <th>Køber (Familie)</th>
+                  <th class="num">Slet</th>
+                </tr>
+              </thead>
+              <tbody id="shopping-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: MADPLAN -->
+      <section id="tab-mealplan" class="tab-panel hidden">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Madplan & Måltidsoversigt</h2>
+              <p class="card-sub">Antal aktive dage, morgenmad, frokost og aftensmad kobles automatisk ind i Økonoma-beregneren.</p>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" id="add-day-btn">+ Tilføj dag</button>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:150px;">Dag / Dato</th>
+                  <th>Morgenmad</th>
+                  <th>Frokost</th>
+                  <th>Aftensmad</th>
+                  <th style="width:145px;">Ansvarlig familie</th>
+                  <th class="num" style="width:70px;">Slet</th>
+                </tr>
+              </thead>
+              <tbody id="mealplan-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: ØKONOMA -->
+      <section id="tab-okonoma" class="tab-panel hidden">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Økonoma — Kalibreret Mængdeberegner</h2>
+              <p class="card-sub">Formel: <strong>(Deltagerfaktor × Enhed pr. pers. × Måltider) + Ekstra</strong>. Skaleret 2026-mål justerer 2024-referencen efter turens vægtede mandedage.</p>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+              <label style="font-size:0.84rem; font-weight:600; display:flex; align-items:center; gap:6px; background:var(--gold-soft); padding:6px 10px; border-radius:8px; color:var(--gold);">
+                Ref. vægtede dage (2024):
+                <input type="number" id="ref-weighted-days" class="cell-input" style="width:72px;" step="0.5" min="1" />
+              </label>
+              <button type="button" class="btn btn-bordeaux btn-sm" id="sync-okonoma-btn">Opdater indkøbsliste fra Økonoma</button>
+            </div>
+          </div>
+
+          <div id="okonoma-meta-bar" style="display:flex; flex-wrap:wrap; gap:14px; font-size:0.86rem; color:var(--muted); margin-bottom:12px;"></div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Vare</th>
+                  <th class="num">Enhed / pers.</th>
+                  <th>Måltidskilde</th>
+                  <th class="num">Måltider</th>
+                  <th class="num">Ekstra</th>
+                  <th class="num">Beregnet 2026</th>
+                  <th class="num">Rå 2024-ref</th>
+                  <th class="num">Skaleret 2026-mål</th>
+                  <th>Afvigelse</th>
+                  <th class="num">Est. pris (kr.)</th>
+                  <th class="num">Tilpas</th>
+                </tr>
+              </thead>
+              <tbody id="okonoma-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5: AFREGNING & MOBILEPAY -->
+      <section id="tab-settlement" class="tab-panel hidden">
+        <div class="grid-2">
+          <!-- Udlæg -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Registrer Fælles Udlæg</h2>
+                <p class="card-sub">Udgifter fordeles efter familiernes andel af vægtede mandedage.</p>
+              </div>
+            </div>
+            <form id="add-expense-form" class="inline-form" style="margin-bottom:12px;">
+              <input type="text" id="exp-desc" class="input" placeholder="Hvad er købt? (fx And & flæskesteg)" required />
+              <input type="number" id="exp-amount" class="input" step="0.01" min="0" placeholder="Beløb i kr." required />
+              <select id="exp-family" class="input"></select>
+              <select id="exp-cat" class="input">
+                <option value="Mad & Drikke">Mad & Drikke</option>
+                <option value="Husleje & Energi">Husleje & Energi</option>
+                <option value="Aktiviteter & Øvrigt">Aktiviteter & Øvrigt</option>
+              </select>
+              <button type="submit" class="btn btn-primary">+ Tilføj udlæg</button>
+            </form>
+            <div class="table-wrap">
+              <table style="min-width:440px;">
+                <thead>
+                  <tr>
+                    <th>Beskrivelse</th>
+                    <th>Betalt af</th>
+                    <th>Kategori</th>
+                    <th class="num">Beløb</th>
+                    <th class="num">Slet</th>
+                  </tr>
+                </thead>
+                <tbody id="expenses-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Modregning / Særudlæg -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Modregning & Særudlæg</h2>
+                <p class="card-sub">Beløb en familie selv hæfter for (trækkes direkte fra familiens saldo uden at belaste fællespuljen).</p>
+              </div>
+            </div>
+            <form id="add-mod-form" class="inline-form" style="margin-bottom:12px;">
+              <input type="text" id="mod-desc" class="input" placeholder="Beskrivelse (fx Privat vin / ekstra tilkøb)" required />
+              <input type="number" id="mod-amount" class="input" step="0.01" min="0" placeholder="Beløb i kr." required />
+              <select id="mod-family" class="input"></select>
+              <button type="submit" class="btn btn-bordeaux">+ Tilføj modregning</button>
+            </form>
+            <div class="table-wrap">
+              <table style="min-width:400px;">
+                <thead>
+                  <tr>
+                    <th>Beskrivelse</th>
+                    <th>Familie</th>
+                    <th class="num">Modregnes</th>
+                    <th class="num">Slet</th>
+                  </tr>
+                </thead>
+                <tbody id="modregning-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- MobilePay Overførselskæde -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Optimeret MobilePay-overførselskæde</h2>
+              <p class="card-sub">Minimal række af overførsler så alle 5 familier udlignes præcist til 0,00 kr.</p>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" id="copy-settlement-btn">Kopier afregning til udklipsholder</button>
+          </div>
+          <div id="transfers-list"></div>
+        </div>
+
+        <!-- Kontrolregnskab -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Kontrolregnskab pr. Familie (Slutsaldo = 0,00 kr.)</h2>
+              <p class="card-sub">Gennemsigtig opgørelse af andel, betalte udlæg, modregninger og MobilePay-bevægelser.</p>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Familie</th>
+                  <th class="num">Mandedage</th>
+                  <th class="num">Andel (%)</th>
+                  <th class="num">Fælles andel</th>
+                  <th class="num">Modregning</th>
+                  <th class="num">Betalt udlæg</th>
+                  <th class="num">Før MobilePay</th>
+                  <th class="num">MobilePay netto</th>
+                  <th class="num">Slutsaldo</th>
+                </tr>
+              </thead>
+              <tbody id="audit-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
   </div>
-  ${body}`;
 
-  document.getElementById("triptitle").onchange = e => {
-    ui.state.tripTitle = e.target.value.trim() || "Fælles Ferie & Afregning";
-    save(true);
-  };
-  document.getElementById("projSelect").onchange = e => switchProject(e.target.value);
-  document.getElementById("savebtn").onclick = () => save(true);
-  document.getElementById("outbtn").onclick = async () => {
-    await api("/api/logout", { method: "POST" }).catch(() => {});
-    ui.user = null;
-    render();
-  };
-  document.querySelectorAll(".tab-btn").forEach(b => {
-    b.onclick = () => {
-      ui.state.activeTab = b.dataset.tab;
-      render();
-      save(false);
-    };
-  });
+  <div id="toast" class="toast hidden"></div>
 
-  document.getElementById("padd")?.addEventListener("click", () => {
-    ui.state.participants.push({
-      id: "p_" + Date.now(),
-      name: "Ny husstand",
-      nights: 4,
-      adults: 2,
-      olderKids: 0,
-      youngerKids: 0,
-      toddlers: 0,
-      adjustment: 0,
-      note: ""
-    });
-    render();
-    save(false);
-  });
-  document.querySelectorAll("tr[data-pid]").forEach(tr => {
-    const p = ui.state.participants.find(x => x.id === tr.dataset.pid);
-    if (!p) return;
-    tr.querySelector(".pname").onchange = e => { p.name = e.target.value.trim() || p.name; render(); save(false); };
-    tr.querySelector(".pnote").onchange = e => { p.note = e.target.value; save(false); };
-    tr.querySelectorAll("input[type='number']").forEach(inp => {
-      inp.onchange = e => {
-        p[e.target.dataset.f] = +e.target.value || 0;
-        render();
-        save(false);
+  <script>
+    (function () {
+      const FAMILIES = ["Vedbæk", "Ålborg", "Følle", "Hørsholm", "Lisbjerg"];
+      const PASSWORD_REQUIRED = "Fordeling";
+      const STORAGE_KEY = "julen2026_state_v3";
+      const AUTH_KEY = "julen2026_auth_v3";
+
+      const ROLE_WEIGHTS = {
+        adult: { label: "Voksen", weight: 1.0 },
+        older: { label: "Større barn", weight: 0.75 },
+        younger: { label: "Mindre barn", weight: 0.5 },
+        toddler: { label: "Småbarn", weight: 0.0 }
       };
-    });
-    tr.querySelector(".pdel")?.addEventListener("click", () => {
-      ui.state.participants = ui.state.participants.filter(x => x.id !== p.id);
-      render();
-      save(false);
-    });
-  });
 
-  document.getElementById("sfilt")?.addEventListener("change", e => { ui.state.shoppingFilter = e.target.value; render(); });
-  document.getElementById("shide")?.addEventListener("change", e => { ui.state.shoppingHideChecked = e.target.checked; render(); });
-  document.getElementById("sclear")?.addEventListener("click", () => {
-    ui.state.shopping = ui.state.shopping.filter(x => !x.checked);
-    render();
-    save(false);
-  });
-  document.getElementById("sadd")?.addEventListener("submit", e => {
-    e.preventDefault();
-    const name = document.getElementById("sname").value.trim();
-    const qty = document.getElementById("sqty").value.trim() || "1 stk.";
-    const category = document.getElementById("scat").value;
-    const reliability = document.getElementById("srel").value;
-    if (!name) return;
-    ui.state.shopping.unshift({ id: "s_" + Date.now(), name, qty, category, checked: false, source: ui.user, reliability });
-    render();
-    save(false);
-  });
-  document.querySelectorAll("tr[data-sid]").forEach(tr => {
-    const it = ui.state.shopping.find(x => x.id === tr.dataset.sid);
-    if (!it) return;
-    tr.querySelector(".sck").onchange = e => { it.checked = e.target.checked; render(); save(false); };
-    tr.querySelector(".sqty-edit").onchange = e => { it.qty = e.target.value; save(false); };
-    tr.querySelector(".scat").onchange = e => { it.category = e.target.value; render(); save(false); };
-    tr.querySelector(".sdel").onclick = () => { ui.state.shopping = ui.state.shopping.filter(x => x.id !== it.id); render(); save(false); };
-  });
+      const CATEGORIES = [
+        "Ingen kategori",
+        "Økonoma-varer",
+        "Basis & Kolonial",
+        "Drikkevarer",
+        "Kød & Mejeri"
+      ];
 
-  document.querySelectorAll("tr[data-mid]").forEach(tr => {
-    const m = ui.state.meals.find(x => x.id === tr.dataset.mid);
-    if (!m) return;
-    tr.querySelector(".mday").onchange = e => { m.day = e.target.value; render(); save(false); };
-    tr.querySelector(".mtype").onchange = e => { m.type = e.target.value; render(); save(false); };
-    tr.querySelector(".mtitle").onchange = e => { m.title = e.target.value; save(false); };
-    tr.querySelector(".mresp").onchange = e => { m.responsible = e.target.value; save(false); };
-    tr.querySelector(".mdel").onclick = () => { ui.state.meals = ui.state.meals.filter(x => x.id !== m.id); render(); save(false); };
-  });
-  document.getElementById("madd")?.addEventListener("click", () => {
-    ui.state.meals.push({ id: "m_" + Date.now(), day: "Dag " + (ui.state.meals.length + 1), type: "Aftensmad", title: "Nyt måltid", responsible: "" });
-    render();
-    save(false);
-  });
-
-  document.getElementById("oref")?.addEventListener("change", e => {
-    ui.state.referenceWeightedDays = Math.max(1, +e.target.value || 1);
-    render();
-    save(false);
-  });
-  document.getElementById("oadd")?.addEventListener("click", () => {
-    ui.state.okonoma.push({
-      id: "o_" + Date.now(),
-      name: "Ny vare",
-      unitLabel: "stk.",
-      category: "Mad & Brød",
-      mealSource: "days",
-      unitPerFactor: 1,
-      meals: 4,
-      extra: 0,
-      rawRef2024: 50,
-      reliability: "estimat"
-    });
-    render();
-    save(false);
-  });
-  document.querySelectorAll("tr[data-oid]").forEach(tr => {
-    const it = ui.state.okonoma.find(x => x.id === tr.dataset.oid);
-    if (!it) return;
-    tr.querySelector(".osrc").onchange = e => { it.mealSource = e.target.value; it.meals = mealsFor(it.mealSource) ?? it.meals; render(); save(false); };
-    tr.querySelector(".ounit").onchange = e => { it.unitPerFactor = +e.target.value || 0; render(); save(false); };
-    tr.querySelector(".omeals").onchange = e => { it.meals = +e.target.value || 0; render(); save(false); };
-    tr.querySelector(".oext").onchange = e => { it.extra = +e.target.value || 0; render(); save(false); };
-    tr.querySelector(".oraw").onchange = e => { it.rawRef2024 = +e.target.value || 0; render(); save(false); };
-    tr.querySelector(".ofit").onclick = () => {
-      const c = okoCalc(it, tw);
-      const den = tw * c.mc;
-      if (den > 0 && c.target > 0) {
-        it.unitPerFactor = +Math.max(0, (c.target - (+it.extra || 0)) / den).toFixed(3);
-        render();
-        save(false);
+      function getDefaultData() {
+        return {
+          refWeightedDays: 58.0,
+          participants: [
+            // Vedbæk (2 voksne, 2 større børn, 1 mindre barn -> 4.0 * 4 = 16.0)
+            { id: "p1", name: "Camilla", family: "Vedbæk", role: "adult", nights: 4 },
+            { id: "p2", name: "Jesper", family: "Vedbæk", role: "adult", nights: 4 },
+            { id: "p3", name: "Mads", family: "Vedbæk", role: "older", nights: 4 },
+            { id: "p4", name: "Freja", family: "Vedbæk", role: "older", nights: 4 },
+            { id: "p5", name: "Villads", family: "Vedbæk", role: "younger", nights: 4 },
+            // Ålborg (2 voksne, 2 større børn -> 3.5 * 4 = 14.0)
+            { id: "p6", name: "Mette", family: "Ålborg", role: "adult", nights: 4 },
+            { id: "p7", name: "Søren", family: "Ålborg", role: "adult", nights: 4 },
+            { id: "p8", name: "Emil", family: "Ålborg", role: "older", nights: 4 },
+            { id: "p9", name: "Alma", family: "Ålborg", role: "older", nights: 4 },
+            // Følle (2 voksne, 1 større barn, 1 mindre barn -> 3.25 * 4 = 13.0)
+            { id: "p10", name: "Line", family: "Følle", role: "adult", nights: 4 },
+            { id: "p11", name: "Anders", family: "Følle", role: "adult", nights: 4 },
+            { id: "p12", name: "Clara", family: "Følle", role: "older", nights: 4 },
+            { id: "p13", name: "Noah", family: "Følle", role: "younger", nights: 4 },
+            // Hørsholm (2 voksne, 1 mindre barn -> 2.5 * 4 = 10.0)
+            { id: "p14", name: "Hanne", family: "Hørsholm", role: "adult", nights: 4 },
+            { id: "p15", name: "Peter", family: "Hørsholm", role: "adult", nights: 4 },
+            { id: "p16", name: "Ida", family: "Hørsholm", role: "younger", nights: 4 },
+            // Lisbjerg (2 voksne, 1 større barn, 1 småbarn -> 2.75 * 4 = 11.0; samlet = 64.0 -> med 1 ekstra voksen 2 nætter = 66.0)
+            { id: "p17", name: "Kirsten", family: "Lisbjerg", role: "adult", nights: 4 },
+            { id: "p18", name: "Henrik", family: "Lisbjerg", role: "adult", nights: 4 },
+            { id: "p19", name: "Sofie", family: "Lisbjerg", role: "older", nights: 4 },
+            { id: "p20", name: "Lillebror", family: "Lisbjerg", role: "toddler", nights: 4 },
+            { id: "p21", name: "Bedste", family: "Lisbjerg", role: "adult", nights: 2 }
+          ],
+          mealplan: [
+            { id: "d1", day: "23. dec (Lillejuleaften)", breakfast: "Morgenbrød & kaffe", lunch: "Rugbrød & pålæg", dinner: "Risengrød & gløgg", family: "Vedbæk" },
+            { id: "d2", day: "24. dec (Juleaften)", breakfast: "Boller, ost & juice", lunch: "Let julefrokost", dinner: "And, flæskesteg & risalamande", family: "Ålborg" },
+            { id: "d3", day: "25. dec (1. juledag)", breakfast: "Brunch & blødkogte æg", lunch: "Den store julefrokost", dinner: "Rester & salat", family: "Følle" },
+            { id: "d4", day: "26. dec (2. juledag)", breakfast: "Morgenkomplet & oprydning", lunch: "Madpakker til hjemtur", dinner: "", family: "Hørsholm" }
+          ],
+          okonoma: [
+            { id: "o1", name: "Rugbrød", unit: "skiver", perPerson: 1.5, source: "lunch", customMeals: 3, extra: 4, ref2024: 76, estPrice: 95 },
+            { id: "o2", name: "Smør", unit: "g", perPerson: 15, source: "days", customMeals: 4, extra: 250, ref2024: 1250, estPrice: 120 },
+            { id: "o3", name: "Boller", unit: "stk", perPerson: 1.2, source: "breakfast", customMeals: 4, extra: 4, ref2024: 47, estPrice: 140 },
+            { id: "o4", name: "Pasta", unit: "g", perPerson: 100, source: "custom", customMeals: 1, extra: 0, ref2024: 1700, estPrice: 55 },
+            { id: "o5", name: "Medister", unit: "g", perPerson: 50, source: "custom", customMeals: 1, extra: 0, ref2024: 800, estPrice: 90 },
+            { id: "o6", name: "Sodavand", unit: "dåser", perPerson: 1.0, source: "days", customMeals: 4, extra: 0, ref2024: 61, estPrice: 240 },
+            { id: "o7", name: "Juice", unit: "L", perPerson: 0.15, source: "breakfast", customMeals: 4, extra: 0, ref2024: 8.5, estPrice: 130 },
+            { id: "o8", name: "Vin", unit: "fl", perPerson: 0.2, source: "custom", customMeals: 2, extra: 0, ref2024: 3, estPrice: 450 },
+            { id: "o9", name: "Fløde", unit: "L", perPerson: 0.15, source: "custom", customMeals: 2, extra: 0, ref2024: 5, estPrice: 110 }
+          ],
+          shopping: [
+            // 9 Økonoma-varer
+            { id: "s1", okonomaId: "o1", name: "Rugbrød", category: "Økonoma-varer", trust: "Kalibreret 2024", qty: 87, unit: "skiver", buyer: "", bought: false },
+            { id: "s2", okonomaId: "o2", name: "Smør", category: "Økonoma-varer", trust: "Kalibreret 2024", qty: 1285, unit: "g", buyer: "", bought: false },
+            { id: "s3", okonomaId: "o3", name: "Boller", category: "Økonoma-varer", trust: "Kalibreret 2024", qty: 87, unit: "stk", buyer: "", bought: false },
+            { id: "s4", okonomaId: "o4", name: "Pasta", category: "Økonoma-varer", trust: "Kalibreret 2024", qty: 1725, unit: "g", buyer: "", bought: false },
+            { id: "s5", okonomaId: "o5", name: "Medister", category: "Kød & Mejeri", trust: "Kalibreret 2024", qty: 863, unit: "g", buyer: "", bought: false },
+            { id: "s6", okonomaId: "o6", name: "Sodavand", category: "Drikkevarer", trust: "Kalibreret 2024", qty: 69, unit: "dåser", buyer: "", bought: false },
+            { id: "s7", okonomaId: "o7", name: "Juice", category: "Drikkevarer", trust: "Kalibreret 2024", qty: 10.4, unit: "L", buyer: "", bought: false },
+            { id: "s8", okonomaId: "o8", name: "Vin", category: "Drikkevarer", trust: "Skaleret", qty: 6.9, unit: "fl", buyer: "", bought: false },
+            { id: "s9", okonomaId: "o9", name: "Fløde", category: "Kød & Mejeri", trust: "Kalibreret 2024", qty: 5.2, unit: "L", buyer: "", bought: false },
+            // 15 Basisvarer fra Måltider
+            { id: "b1", name: "Fryseposer", category: "Basis & Kolonial", trust: "Basis", qty: 2, unit: "pakker", buyer: "", bought: false },
+            { id: "b2", name: "Affaldsposer", category: "Basis & Kolonial", trust: "Basis", qty: 2, unit: "ruller", buyer: "", bought: false },
+            { id: "b3", name: "Affaldssække", category: "Basis & Kolonial", trust: "Basis", qty: 1, unit: "rulle", buyer: "", bought: false },
+            { id: "b4", name: "Stanniol", category: "Basis & Kolonial", trust: "Basis", qty: 2, unit: "ruller", buyer: "", bought: false },
+            { id: "b5", name: "Madfilm", category: "Basis & Kolonial", trust: "Basis", qty: 1, unit: "rulle", buyer: "", bought: false },
+            { id: "b6", name: "Alubakker til under ænder", category: "Basis & Kolonial", trust: "Basis", qty: 4, unit: "stk", buyer: "", bought: false },
+            { id: "b7", name: "Kaffefiltre", category: "Basis & Kolonial", trust: "Basis", qty: 1, unit: "pakke", buyer: "", bought: false },
+            { id: "b8", name: "Groft salt/peber", category: "Basis & Kolonial", trust: "Basis", qty: 1, unit: "sæt", buyer: "", bought: false },
+            { id: "b9", name: "Toiletpapir", category: "Basis & Kolonial", trust: "Basis", qty: 16, unit: "ruller", buyer: "", bought: false },
+            { id: "b10", name: "Hvedemel", category: "Basis & Kolonial", trust: "Basis", qty: 2, unit: "kg", buyer: "", bought: false },
+            { id: "b11", name: "Kanel", category: "Basis & Kolonial", trust: "Basis", qty: 1, unit: "dåse", buyer: "", bought: false },
+            { id: "b12", name: "Gær", category: "Basis & Kolonial", trust: "Basis", qty: 3, unit: "pakker", buyer: "", bought: false },
+            { id: "b13", name: "Sukker", category: "Basis & Kolonial", trust: "Basis", qty: 2, unit: "kg", buyer: "", bought: false },
+            { id: "b14", name: "Neutral olie", category: "Basis & Kolonial", trust: "Basis", qty: 1, unit: "L", buyer: "", bought: false },
+            { id: "b15", name: "Olivenolie", category: "Basis & Kolonial", trust: "Basis", qty: 1, unit: "flaske", buyer: "", bought: false }
+          ],
+          expenses: [
+            { id: "e1", desc: "Sommerhus / Fælleshus leje (depositum & rate)", amount: 14500, family: "Vedbæk", category: "Husleje & Energi" },
+            { id: "e2", desc: "Ænder, flæskesteg & julemad", amount: 3450, family: "Ålborg", category: "Mad & Drikke" },
+            { id: "e3", desc: "Øl, vand, juice & rødvin", amount: 2180, family: "Følle", category: "Mad & Drikke" },
+            { id: "e4", desc: "Julefrokost fisk, sild & pålæg", amount: 1690, family: "Lisbjerg", category: "Mad & Drikke" },
+            { id: "e5", desc: "Juleslik, mandler, bag & kolonial", amount: 980, family: "Hørsholm", category: "Mad & Drikke" }
+          ],
+          modregninger: [
+            { id: "m1", desc: "Ekstra specialøl & snacks (privat afregning)", amount: 320, family: "Ålborg" }
+          ]
+        };
       }
-    };
-    tr.querySelector(".odel").onclick = () => {
-      ui.state.okonoma = ui.state.okonoma.filter(x => x.id !== it.id);
-      render();
-      save(false);
-    };
-  });
-  document.getElementById("osync")?.addEventListener("click", () => {
-    ui.state.okonoma.forEach(it => {
-      const c = okoCalc(it, tw);
-      const q = fmt(c.calcQty, 1) + " " + it.unitLabel;
-      const ex = ui.state.shopping.find(s => s.name.toLowerCase().startsWith(it.name.toLowerCase()));
-      if (ex) {
-        ex.name = it.name;
-        ex.qty = q;
-      } else {
-        ui.state.shopping.unshift({ id: "s_" + Date.now() + "_" + it.id, name: it.name, qty: q, category: it.category || "Ingen kategori", checked: false, source: "Økonoma", reliability: it.reliability || "erfaring" });
+
+      // Cloudflare D1 API + lokal fallback helpers
+      const PROJECT_ID = new URLSearchParams(window.location.search).get("project") || "julen-2026";
+      let saveTimer = null;
+      let isSaving = false;
+      let pendingSave = false;
+
+      function getRememberedFamily() {
+        try {
+          const saved = window.localStorage.getItem(AUTH_KEY + "_remember");
+          return saved && FAMILIES.includes(saved) ? saved : null;
+        } catch (err) {
+          return null;
+        }
       }
-    });
-    render();
-    save(true);
-  });
 
-  document.getElementById("eadd")?.addEventListener("submit", e => {
-    e.preventDefault();
-    const title = document.getElementById("etitle").value.trim();
-    const amount = +document.getElementById("eamt").value || 0;
-    const paidBy = document.getElementById("epaid").value;
-    const splitMode = document.getElementById("esplit").value;
-    if (!title || amount <= 0) return;
-    ui.state.expenses.push({ id: "e_" + Date.now(), title, amount, paidBy, splitMode, customSplit: {} });
-    render();
-    save(false);
-  });
-  document.querySelectorAll("tr[data-eid]").forEach(tr => {
-    const exp = ui.state.expenses.find(x => x.id === tr.dataset.eid);
-    if (!exp) return;
-    tr.querySelector(".epaid-edit").onchange = e => { exp.paidBy = e.target.value; render(); save(false); };
-    tr.querySelector(".esplit-edit").onchange = e => { exp.splitMode = e.target.value; render(); save(false); };
-    tr.querySelector(".edel").onclick = () => {
-      ui.state.expenses = ui.state.expenses.filter(x => x.id !== exp.id);
-      render();
-      save(false);
-    };
-  });
-  document.getElementById("copytx")?.addEventListener("click", async () => {
-    const lines = [
-      `${ui.state.tripTitle} — Afregning`,
-      ...s.tx.map(t => `• ${t.from} -> ${t.to}: ${kr(t.amt)}`)
-    ];
-    try {
-      await navigator.clipboard.writeText(lines.join("\n"));
-      ui.copyNotice = "Afregningstekst kopieret til udklipsholder.";
-    } catch {
-      ui.copyNotice = "Kunne ikke kopiere automatisk.";
-    }
-    render();
-  });
+      function setRememberedFamily(family, remember) {
+        try {
+          if (remember && family) {
+            window.localStorage.setItem(AUTH_KEY + "_remember", family);
+          } else {
+            window.localStorage.removeItem(AUTH_KEY + "_remember");
+          }
+        } catch (err) {
+          // Ignore
+        }
+      }
 
-  document.getElementById("wadult")?.addEventListener("change", e => { ui.state.weights = { ...getWeights(), adult: +e.target.value || 0 }; render(); save(false); });
-  document.getElementById("wolder")?.addEventListener("change", e => { ui.state.weights = { ...getWeights(), olderKid: +e.target.value || 0 }; render(); save(false); });
-  document.getElementById("wyounger")?.addEventListener("change", e => { ui.state.weights = { ...getWeights(), youngerKid: +e.target.value || 0 }; render(); save(false); });
-  document.getElementById("wtoddler")?.addEventListener("change", e => { ui.state.weights = { ...getWeights(), toddler: +e.target.value || 0 }; render(); save(false); });
-  document.getElementById("newprojform")?.addEventListener("submit", e => {
-    e.preventDefault();
-    const id = document.getElementById("newprojid").value.trim();
-    if (id) switchProject(id);
-  });
-  document.getElementById("tripnotes")?.addEventListener("change", e => { ui.state.notes = e.target.value; save(false); });
-  document.getElementById("expjson")?.addEventListener("click", () => {
-    const blob = new Blob([JSON.stringify(ui.state, null, 2)], { type: "application/json" });
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = `${ui.projectId}-backup.json`;
-    a.click();
-  });
-  document.getElementById("resetproj")?.addEventListener("click", () => {
-    if (confirm("Nulstil alle tal og lister for dette projekt til standard?")) {
-      ui.state = defaultState(ui.projectId);
-      render();
-      save(true);
-    }
-  });
-}
+      function loadLocalFallback() {
+        try {
+          const raw = window.localStorage.getItem(STORAGE_KEY + "_" + PROJECT_ID);
+          if (!raw) return null;
+          const parsed = JSON.parse(raw);
+          if (!parsed || !Array.isArray(parsed.participants)) return null;
+          return parsed;
+        } catch (err) {
+          return null;
+        }
+      }
 
-init();
-</script>
+      function saveLocalFallback() {
+        try {
+          window.localStorage.setItem(STORAGE_KEY + "_" + PROJECT_ID, JSON.stringify(appState));
+        } catch (err) {
+          // Ignore
+        }
+      }
+
+      async function fetchRemoteState() {
+        try {
+          const res = await fetch(`/api/state?project=${encodeURIComponent(PROJECT_ID)}`, {
+            credentials: "same-origin"
+          });
+          if (res.status === 401) {
+            activeFamily = null;
+            renderAll();
+            return;
+          }
+          if (!res.ok) throw new Error("Kunne ikke hente data");
+          const data = await res.json();
+          const remoteState = data && data.state ? data.state : data;
+          if (remoteState && Array.isArray(remoteState.participants)) {
+            appState = remoteState;
+            saveLocalFallback();
+          } else {
+            // Første gang projektet åbnes i D1: gem standarddata i databasen
+            appState = loadLocalFallback() || getDefaultData();
+            await pushRemoteState();
+          }
+        } catch (err) {
+          const local = loadLocalFallback();
+          if (local) appState = local;
+          showToast("Offline-tilstand: bruger lokale data.");
+        }
+      }
+
+      async function pushRemoteState() {
+        if (!activeFamily) return;
+        if (isSaving) {
+          pendingSave = true;
+          return;
+        }
+        isSaving = true;
+        try {
+          const res = await fetch(`/api/state?project=${encodeURIComponent(PROJECT_ID)}`, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            credentials: "same-origin",
+            body: JSON.stringify({ state: appState })
+          });
+          if (res.status === 401) {
+            activeFamily = null;
+            renderAll();
+            showToast("Session udløbet — log ind igen.");
+          } else if (!res.ok) {
+            showToast("Kunne ikke gemme i skyen.");
+          }
+        } catch (err) {
+          showToast("Netværksfejl ved gemning.");
+        } finally {
+          isSaving = false;
+          if (pendingSave) {
+            pendingSave = false;
+            pushRemoteState();
+          }
+        }
+      }
+
+      function saveState() {
+        saveLocalFallback();
+        clearTimeout(saveTimer);
+        saveTimer = setTimeout(() => {
+          pushRemoteState();
+        }, 350);
+      }
+
+      let appState = getDefaultData();
+      let activeFamily = null;
+      let selectedLoginFamily = getRememberedFamily() || "Vedbæk";
+      let activeTab = "participants";
+      let activeCategoryFilter = "Alle";
+
+      // Formatting helpers
+      function fmtNum(n, dec = 1) {
+        return Number(n || 0).toLocaleString("da-DK", {
+          minimumFractionDigits: dec,
+          maximumFractionDigits: dec
+        });
+      }
+      function fmtDKK(n) {
+        return Number(n || 0).toLocaleString("da-DK", {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2
+        }) + " kr.";
+      }
+      function esc(str) {
+        return String(str ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById("toast");
+        el.textContent = msg;
+        el.classList.remove("hidden");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.add("hidden"), 2600);
+      }
+
+      // Domain calculations
+      function getParticipantStats() {
+        const byFamily = {};
+        FAMILIES.forEach(f => {
+          byFamily[f] = { count: 0, weightedDays: 0, factorSum: 0 };
+        });
+
+        let totalWeightedDays = 0;
+        let totalFactorSum = 0;
+
+        appState.participants.forEach(p => {
+          const w = ROLE_WEIGHTS[p.role] ? ROLE_WEIGHTS[p.role].weight : 1.0;
+          const nights = Math.max(0, Number(p.nights) || 0);
+          const wd = w * nights;
+          totalWeightedDays += wd;
+          totalFactorSum += w;
+          if (byFamily[p.family]) {
+            byFamily[p.family].count += 1;
+            byFamily[p.family].weightedDays += wd;
+            byFamily[p.family].factorSum += w;
+          }
+        });
+
+        return { byFamily, totalWeightedDays, totalFactorSum };
+      }
+
+      function getMealCounts() {
+        const days = appState.mealplan.length;
+        let breakfast = 0, lunch = 0, dinner = 0;
+        appState.mealplan.forEach(m => {
+          if (m.breakfast && m.breakfast.trim()) breakfast++;
+          if (m.lunch && m.lunch.trim()) lunch++;
+          if (m.dinner && m.dinner.trim()) dinner++;
+        });
+        return { days, breakfast, lunch, dinner };
+      }
+
+      function calcOkonomaRow(item, factorSum, mealCounts, totalWeightedDays) {
+        let meals = Number(item.customMeals) || 0;
+        if (item.source === "days") meals = mealCounts.days;
+        else if (item.source === "breakfast") meals = mealCounts.breakfast;
+        else if (item.source === "lunch") meals = mealCounts.lunch;
+        else if (item.source === "dinner") meals = mealCounts.dinner;
+
+        const perPerson = Number(item.perPerson) || 0;
+        const extra = Number(item.extra) || 0;
+        const calculated = (factorSum * perPerson * meals) + extra;
+
+        const ref2024 = Number(item.ref2024) || 0;
+        const refDays = Math.max(0.1, Number(appState.refWeightedDays) || 58);
+        const scaledTarget = ref2024 * (totalWeightedDays / refDays);
+
+        const diffPct = scaledTarget > 0 ? ((calculated - scaledTarget) / scaledTarget) * 100 : 0;
+        return { meals, calculated, scaledTarget, diffPct };
+      }
+
+      function calculateSettlement() {
+        const pStats = getParticipantStats();
+        const totalSharedExpenses = appState.expenses.reduce((sum, e) => sum + (Number(e.amount) || 0), 0);
+        const totalDays = pStats.totalWeightedDays;
+
+        const paidByFam = {};
+        const modByFam = {};
+        FAMILIES.forEach(f => {
+          paidByFam[f] = 0;
+          modByFam[f] = 0;
+        });
+
+        appState.expenses.forEach(e => {
+          if (paidByFam[e.family] !== undefined) paidByFam[e.family] += Number(e.amount) || 0;
+        });
+        appState.modregninger.forEach(m => {
+          if (modByFam[m.family] !== undefined) modByFam[m.family] += Number(m.amount) || 0;
+        });
+
+        const rows = FAMILIES.map(fam => {
+          const days = pStats.byFamily[fam].weightedDays;
+          const shareRatio = totalDays > 0 ? days / totalDays : 1 / FAMILIES.length;
+          const sharedCost = totalSharedExpenses * shareRatio;
+          const modCost = modByFam[fam];
+          const paid = paidByFam[fam];
+          // Positive = owed money (creditor); Negative = owes money (debtor)
+          const netBefore = paid - (sharedCost + modCost);
+          return {
+            family: fam,
+            days,
+            sharePct: shareRatio * 100,
+            sharedCost,
+            modCost,
+            paid,
+            netBefore
+          };
+        });
+
+        // Build greedy minimal MobilePay transfer chain
+        const debtors = rows
+          .filter(r => r.netBefore < -0.005)
+          .map(r => ({ family: r.family, amount: -r.netBefore }))
+          .sort((a, b) => b.amount - a.amount);
+
+        const creditors = rows
+          .filter(r => r.netBefore > 0.005)
+          .map(r => ({ family: r.family, amount: r.netBefore }))
+          .sort((a, b) => b.amount - a.amount);
+
+        const transfers = [];
+        let i = 0, j = 0;
+        while (i < debtors.length && j < creditors.length) {
+          const d = debtors[i];
+          const c = creditors[j];
+          const amt = Math.min(d.amount, c.amount);
+          if (amt > 0.005) {
+            transfers.push({
+              from: d.family,
+              to: c.family,
+              amount: Math.round(amt * 100) / 100
+            });
+          }
+          d.amount -= amt;
+          c.amount -= amt;
+          if (d.amount <= 0.005) i++;
+          if (c.amount <= 0.005) j++;
+        }
+
+        // Compute net MobilePay effect per family for audit verification
+        const mpNet = {};
+        FAMILIES.forEach(f => mpNet[f] = 0);
+        transfers.forEach(t => {
+          mpNet[t.from] += t.amount; // pays out debt -> reduces negative balance towards 0
+          mpNet[t.to] -= t.amount;   // receives credit -> reduces positive balance towards 0
+        });
+
+        rows.forEach(r => {
+          r.mpNet = mpNet[r.family];
+          const end = r.netBefore + r.mpNet;
+          r.finalBalance = Math.abs(end) < 0.02 ? 0 : end;
+        });
+
+        return {
+          totalSharedExpenses,
+          totalDays,
+          costPerDay: totalDays > 0 ? totalSharedExpenses / totalDays : 0,
+          rows,
+          transfers
+        };
+      }
+
+      // Render Login
+      function renderLogin() {
+        const grid = document.getElementById("login-family-grid");
+        grid.innerHTML = FAMILIES.map(fam => `
+          <button type="button" class="family-btn ${selectedLoginFamily === fam ? "selected" : ""}" data-fam="${fam}">
+            <span>${fam}</span>
+            <span>${selectedLoginFamily === fam ? "✓" : "→"}</span>
+          </button>
+        `).join("");
+
+        grid.querySelectorAll(".family-btn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            selectedLoginFamily = btn.dataset.fam;
+            renderLogin();
+          });
+        });
+      }
+
+      // Populate family selects with activeFamily preselected where appropriate
+      function syncFamilyDropdowns() {
+        const pFam = document.getElementById("p-family");
+        const sBuyer = document.getElementById("s-buyer");
+        const expFam = document.getElementById("exp-family");
+        const modFam = document.getElementById("mod-family");
+
+        const opts = FAMILIES.map(f => `<option value="${f}" ${f === activeFamily ? "selected" : ""}>${f}</option>`).join("");
+        pFam.innerHTML = opts;
+        expFam.innerHTML = opts;
+        modFam.innerHTML = opts;
+
+        sBuyer.innerHTML = `<option value="">Ikke tildelt</option>` + FAMILIES.map(f => `<option value="${f}">${f}</option>`).join("");
+      }
+
+      // Master Render
+      function renderAll() {
+        const loginView = document.getElementById("login-view");
+        const appView = document.getElementById("app-view");
+
+        if (!activeFamily) {
+          loginView.classList.remove("hidden");
+          appView.classList.add("hidden");
+          renderLogin();
+          return;
+        }
+
+        loginView.classList.add("hidden");
+        appView.classList.remove("hidden");
+        document.getElementById("header-family-name").textContent = activeFamily;
+
+        const pStats = getParticipantStats();
+        const settlement = calculateSettlement();
+
+        // Update KPIs
+        document.getElementById("kpi-days").textContent = fmtNum(pStats.totalWeightedDays, 1);
+        document.getElementById("kpi-total").textContent = fmtDKK(settlement.totalSharedExpenses);
+        document.getElementById("kpi-per-day").textContent = fmtDKK(settlement.costPerDay);
+
+        const unbought = appState.shopping.filter(s => !s.bought).length;
+        document.getElementById("tab-shop-count").textContent = `${unbought}/${appState.shopping.length}`;
+        document.getElementById("tab-meal-count").textContent = appState.mealplan.length;
+
+        renderParticipantsTab(pStats);
+        renderShoppingTab();
+        renderMealplanTab();
+        renderOkonomaTab(pStats);
+        renderSettlementTab(settlement);
+      }
+
+      function renderParticipantsTab(pStats) {
+        const sumGrid = document.getElementById("family-summary-grid");
+        sumGrid.innerHTML = FAMILIES.map(fam => {
+          const info = pStats.byFamily[fam];
+          const sharePct = pStats.totalWeightedDays > 0 ? (info.weightedDays / pStats.totalWeightedDays) * 100 : 0;
+          return `
+            <div class="fam-summary-card">
+              <h4>
+                <span>${fam}</span>
+                <span class="badge badge-cal">${fmtNum(sharePct, 1)}%</span>
+              </h4>
+              <div class="fam-meta"><span>Deltagere:</span><strong>${info.count} pers.</strong></div>
+              <div class="fam-meta"><span>Aldersfaktor:</span><strong>${fmtNum(info.factorSum, 2)}</strong></div>
+              <div class="fam-meta"><span>Vægtede mandedage:</span><strong>${fmtNum(info.weightedDays, 1)}</strong></div>
+            </div>
+          `;
+        }).join("");
+
+        const tbody = document.getElementById("participants-tbody");
+        tbody.innerHTML = appState.participants.map(p => {
+          const w = ROLE_WEIGHTS[p.role] ? ROLE_WEIGHTS[p.role].weight : 1.0;
+          const wd = w * (Number(p.nights) || 0);
+          return `
+            <tr>
+              <td><strong>${esc(p.name)}</strong></td>
+              <td>
+                <select class="cell-select p-fam-sel" data-id="${p.id}">
+                  ${FAMILIES.map(f => `<option value="${f}" ${p.family === f ? "selected" : ""}>${f}</option>`).join("")}
+                </select>
+              </td>
+              <td>
+                <select class="cell-select p-role-sel" data-id="${p.id}">
+                  ${Object.entries(ROLE_WEIGHTS).map(([k, v]) => `<option value="${k}" ${p.role === k ? "selected" : ""}>${v.label} (${fmtNum(v.weight, 2)})</option>`).join("")}
+                </select>
+              </td>
+              <td class="num">${fmtNum(w, 2)}</td>
+              <td class="num">
+                <input type="number" class="cell-input p-nights-inp" data-id="${p.id}" min="0" max="14" value="${p.nights}" />
+              </td>
+              <td class="num"><strong>${fmtNum(wd, 2)}</strong></td>
+              <td class="num">
+                <button type="button" class="btn btn-outline btn-sm p-del-btn" data-id="${p.id}" title="Fjern">✕</button>
+              </td>
+            </tr>
+          `;
+        }).join("");
+      }
+
+      function renderShoppingTab() {
+        const filterBar = document.getElementById("shopping-filters");
+        const filterOpts = ["Alle", ...CATEGORIES];
+        filterBar.innerHTML = `<span style="font-size:0.82rem; color:var(--muted); font-weight:600; margin-right:4px;">Filter:</span>` +
+          filterOpts.map(cat => `
+            <button type="button" class="chip ${activeCategoryFilter === cat ? "active" : ""}" data-cat="${esc(cat)}">${esc(cat)}</button>
+          `).join("");
+
+        const boughtCount = appState.shopping.filter(i => i.bought).length;
+        document.getElementById("shopping-progress").textContent = `${boughtCount} af ${appState.shopping.length} varer købt`;
+
+        const filtered = activeCategoryFilter === "Alle"
+          ? appState.shopping
+          : appState.shopping.filter(i => (i.category || "Ingen kategori") === activeCategoryFilter);
+
+        const tbody = document.getElementById("shopping-tbody");
+        tbody.innerHTML = filtered.map(item => {
+          const cat = item.category || "Ingen kategori";
+          const badgeCls = item.trust === "Kalibreret 2024" ? "badge-cal" : (item.trust === "Skaleret" ? "badge-scale" : "badge-basis");
+          return `
+            <tr class="${item.bought ? "bought-row" : ""}">
+              <td>
+                <input type="checkbox" class="s-bought-chk" data-id="${item.id}" ${item.bought ? "checked" : ""} style="width:18px; height:18px; cursor:pointer;" />
+              </td>
+              <td><span class="item-name" style="font-weight:600;">${esc(item.name)}</span></td>
+              <td>
+                <select class="cell-select s-cat-sel" data-id="${item.id}">
+                  ${CATEGORIES.map(c => `<option value="${esc(c)}" ${cat === c ? "selected" : ""}>${esc(c)}</option>`).join("")}
+                </select>
+              </td>
+              <td><span class="badge ${badgeCls}">${esc(item.trust || "Basis")}</span></td>
+              <td class="num">
+                <input type="number" step="0.1" min="0" class="cell-input s-qty-inp" data-id="${item.id}" value="${item.qty}" />
+              </td>
+              <td>${esc(item.unit)}</td>
+              <td>
+                <select class="cell-select s-buyer-sel" data-id="${item.id}">
+                  <option value="" ${!item.buyer ? "selected" : ""}>Ikke tildelt</option>
+                  ${FAMILIES.map(f => `<option value="${f}" ${item.buyer === f ? "selected" : ""}>${f}</option>`).join("")}
+                </select>
+              </td>
+              <td class="num">
+                <button type="button" class="btn btn-outline btn-sm s-del-btn" data-id="${item.id}">✕</button>
+              </td>
+            </tr>
+          `;
+        }).join("");
+      }
+
+      function renderMealplanTab() {
+        const tbody = document.getElementById("mealplan-tbody");
+        tbody.innerHTML = appState.mealplan.map(m => `
+          <tr>
+            <td><input type="text" class="input m-inp" data-id="${m.id}" data-field="day" value="${esc(m.day)}" /></td>
+            <td><input type="text" class="input m-inp" data-id="${m.id}" data-field="breakfast" value="${esc(m.breakfast)}" placeholder="-" /></td>
+            <td><input type="text" class="input m-inp" data-id="${m.id}" data-field="lunch" value="${esc(m.lunch)}" placeholder="-" /></td>
+            <td><input type="text" class="input m-inp" data-id="${m.id}" data-field="dinner" value="${esc(m.dinner)}" placeholder="-" /></td>
+            <td>
+              <select class="input m-fam-sel" data-id="${m.id}">
+                ${FAMILIES.map(f => `<option value="${f}" ${m.family === f ? "selected" : ""}>${f}</option>`).join("")}
+              </select>
+            </td>
+            <td class="num">
+              <button type="button" class="btn btn-outline btn-sm m-del-btn" data-id="${m.id}">✕</button>
+            </td>
+          </tr>
+        `).join("");
+      }
+
+      function renderOkonomaTab(pStats) {
+        document.getElementById("ref-weighted-days").value = appState.refWeightedDays;
+        const mealCounts = getMealCounts();
+        const factorSum = pStats.totalFactorSum;
+        const totalDays = pStats.totalWeightedDays;
+        const refDays = Math.max(0.1, Number(appState.refWeightedDays) || 58);
+        const scaleFactor = totalDays / refDays;
+
+        const estTotal = appState.okonoma.reduce((s, o) => s + (Number(o.estPrice) || 0), 0);
+        document.getElementById("okonoma-meta-bar").innerHTML = `
+          <span>Deltagerfaktor (sum af vægte): <strong>${fmtNum(factorSum, 2)}</strong></span>
+          <span>·</span>
+          <span>Skaleringsfaktor (2026 / Ref): <strong>${fmtNum(scaleFactor, 2)}x</strong> (${fmtNum(totalDays, 1)} / ${fmtNum(refDays, 1)} dage)</span>
+          <span>·</span>
+          <span>Madplan-tælling: <strong>${mealCounts.days} dage, ${mealCounts.breakfast} morgen, ${mealCounts.lunch} frokost, ${mealCounts.dinner} aften</strong></span>
+          <span>·</span>
+          <span>Estimeret Økonoma-budget: <strong>${fmtDKK(estTotal)}</strong></span>
+        `;
+
+        const sourceLabels = {
+          custom: "Fast antal",
+          days: `Dage (${mealCounts.days})`,
+          breakfast: `Morgenmad (${mealCounts.breakfast})`,
+          lunch: `Frokost (${mealCounts.lunch})`,
+          dinner: `Aftensmad (${mealCounts.dinner})`
+        };
+
+        const tbody = document.getElementById("okonoma-tbody");
+        tbody.innerHTML = appState.okonoma.map(item => {
+          const calc = calcOkonomaRow(item, factorSum, mealCounts, totalDays);
+          const absDiff = Math.abs(calc.diffPct);
+          let badgeCls = "badge-ok";
+          if (absDiff > 25) badgeCls = "badge-high";
+          else if (absDiff > 10) badgeCls = "badge-warn";
+          const sign = calc.diffPct > 0 ? "+" : "";
+          const isLinked = item.source !== "custom";
+
+          return `
+            <tr>
+              <td><strong>${esc(item.name)}</strong> <span style="color:var(--muted); font-size:0.8rem;">(${esc(item.unit)})</span></td>
+              <td class="num">
+                <input type="number" step="0.05" min="0" class="cell-input o-inp" data-id="${item.id}" data-field="perPerson" value="${item.perPerson}" />
+              </td>
+              <td>
+                <select class="cell-select o-src-sel" data-id="${item.id}">
+                  ${Object.entries(sourceLabels).map(([k, lbl]) => `<option value="${k}" ${item.source === k ? "selected" : ""}>${lbl}</option>`).join("")}
+                </select>
+              </td>
+              <td class="num">
+                <input type="number" step="0.5" min="0" class="cell-input o-inp" data-id="${item.id}" data-field="customMeals" value="${calc.meals}" ${isLinked ? "disabled style='background:#f2f0ea;color:#666;'" : ""} />
+              </td>
+              <td class="num">
+                <input type="number" step="1" class="cell-input o-inp" data-id="${item.id}" data-field="extra" value="${item.extra}" />
+              </td>
+              <td class="num"><strong style="color:var(--green);">${fmtNum(calc.calculated, 1)}</strong> ${esc(item.unit)}</td>
+              <td class="num">
+                <input type="number" step="0.5" min="0" class="cell-input o-inp" data-id="${item.id}" data-field="ref2024" value="${item.ref2024}" />
+              </td>
+              <td class="num"><strong>${fmtNum(calc.scaledTarget, 1)}</strong> ${esc(item.unit)}</td>
+              <td><span class="badge ${badgeCls}">${sign}${fmtNum(calc.diffPct, 0)}%</span></td>
+              <td class="num">
+                <input type="number" step="5" min="0" class="cell-input o-inp" data-id="${item.id}" data-field="estPrice" value="${item.estPrice}" />
+              </td>
+              <td class="num">
+                <button type="button" class="btn btn-outline btn-sm o-fit-btn" data-id="${item.id}" title="Auto-tilpas enhed pr. person til skaleret 2026-mål">≈</button>
+              </td>
+            </tr>
+          `;
+        }).join("");
+      }
+
+      function renderSettlementTab(settlement) {
+        // Expenses
+        const expTbody = document.getElementById("expenses-tbody");
+        expTbody.innerHTML = appState.expenses.length
+          ? appState.expenses.map(e => `
+              <tr>
+                <td>${esc(e.desc)}</td>
+                <td><strong>${esc(e.family)}</strong></td>
+                <td><span class="badge badge-basis">${esc(e.category)}</span></td>
+                <td class="num"><strong>${fmtDKK(e.amount)}</strong></td>
+                <td class="num"><button type="button" class="btn btn-outline btn-sm exp-del-btn" data-id="${e.id}">✕</button></td>
+              </tr>
+            `).join("")
+          : `<tr><td colspan="5" style="color:var(--muted); text-align:center;">Ingen udlæg registreret endnu.</td></tr>`;
+
+        // Modregninger
+        const modTbody = document.getElementById("modregning-tbody");
+        modTbody.innerHTML = appState.modregninger.length
+          ? appState.modregninger.map(m => `
+              <tr>
+                <td>${esc(m.desc)}</td>
+                <td><strong>${esc(m.family)}</strong></td>
+                <td class="num neg">-${fmtDKK(m.amount)}</td>
+                <td class="num"><button type="button" class="btn btn-outline btn-sm mod-del-btn" data-id="${m.id}">✕</button></td>
+              </tr>
+            `).join("")
+          : `<tr><td colspan="4" style="color:var(--muted); text-align:center;">Ingen modregninger registreret.</td></tr>`;
+
+        // MobilePay Transfers
+        const tList = document.getElementById("transfers-list");
+        if (!settlement.transfers.length) {
+          tList.innerHTML = `<p style="color:var(--muted); margin:0;">Alle familier er allerede i balance (0,00 kr.) — ingen overførsler nødvendige.</p>`;
+        } else {
+          tList.innerHTML = settlement.transfers.map((t, idx) => `
+            <div class="transfer-item">
+              <div>
+                <span class="badge badge-basis" style="margin-right:6px;">Trin ${idx + 1}</span>
+                <strong>${esc(t.from)}</strong> overfører via MobilePay til <strong>${esc(t.to)}</strong>
+              </div>
+              <div class="transfer-amount">${fmtDKK(t.amount)}</div>
+            </div>
+          `).join("");
+        }
+
+        // Audit Table
+        const auditTbody = document.getElementById("audit-tbody");
+        auditTbody.innerHTML = settlement.rows.map(r => {
+          const beforeCls = r.netBefore > 0.005 ? "pos" : (r.netBefore < -0.005 ? "neg" : "");
+          const beforeSign = r.netBefore > 0.005 ? "+" : "";
+          const mpSign = r.mpNet > 0.005 ? "+" : "";
+          return `
+            <tr>
+              <td><strong>${esc(r.family)}</strong></td>
+              <td class="num">${fmtNum(r.days, 1)}</td>
+              <td class="num">${fmtNum(r.sharePct, 1)}%</td>
+              <td class="num">${fmtDKK(r.sharedCost)}</td>
+              <td class="num">${r.modCost > 0 ? "-" + fmtDKK(r.modCost) : "0,00 kr."}</td>
+              <td class="num">${fmtDKK(r.paid)}</td>
+              <td class="num ${beforeCls}">${beforeSign}${fmtDKK(r.netBefore)}</td>
+              <td class="num">${mpSign}${fmtDKK(r.mpNet)}</td>
+              <td class="num zero">${fmtDKK(r.finalBalance)}</td>
+            </tr>
+          `;
+        }).join("");
+      }
+
+      // Event Wiring
+      document.getElementById("toggle-pwd-vis").addEventListener("change", (e) => {
+        document.getElementById("login-password").type = e.target.checked ? "text" : "password";
+      });
+
+      document.getElementById("login-form").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const pwd = document.getElementById("login-password").value.trim();
+        const remember = document.getElementById("remember-family").checked;
+        const errEl = document.getElementById("login-error");
+        const submitBtn = e.target.querySelector('button[type="submit"]');
+
+        submitBtn.disabled = true;
+        try {
+          const res = await fetch("/api/login", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            credentials: "same-origin",
+            body: JSON.stringify({
+              family: selectedLoginFamily,
+              password: pwd,
+              remember
+            })
+          });
+
+          if (!res.ok) {
+            errEl.classList.remove("hidden");
+            return;
+          }
+
+          const data = await res.json().catch(() => ({}));
+          errEl.classList.add("hidden");
+          activeFamily = (data && data.family && FAMILIES.includes(data.family))
+            ? data.family
+            : selectedLoginFamily;
+          setRememberedFamily(activeFamily, remember);
+          document.getElementById("login-password").value = "";
+          await fetchRemoteState();
+          syncFamilyDropdowns();
+          renderAll();
+          showToast(`Velkommen, ${activeFamily}!`);
+        } catch (err) {
+          errEl.textContent = "Kunne ikke forbinde til serveren. Prøv igen.";
+          errEl.classList.remove("hidden");
+        } finally {
+          submitBtn.disabled = false;
+        }
+      });
+
+      document.getElementById("logout-btn").addEventListener("click", async () => {
+        try {
+          await fetch("/api/logout", {
+            method: "POST",
+            credentials: "same-origin"
+          });
+        } catch (err) {
+          // Ignore
+        }
+        activeFamily = null;
+        renderAll();
+      });
+
+      // Tab Switching
+      document.getElementById("tab-bar").addEventListener("click", (e) => {
+        const btn = e.target.closest(".tab-btn");
+        if (!btn) return;
+        activeTab = btn.dataset.tab;
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b === btn));
+        document.querySelectorAll(".tab-panel").forEach(p => {
+          p.classList.toggle("hidden", p.id !== `tab-${activeTab}`);
+        });
+      });
+
+      // Reset demo data
+      document.getElementById("reset-demo-btn").addEventListener("click", () => {
+        appState = getDefaultData();
+        saveState();
+        renderAll();
+        showToast("Standarddata for Julen 2026 er gendannet.");
+      });
+
+      // Participants: Add & Inline Edit
+      document.getElementById("add-participant-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = document.getElementById("p-name").value.trim();
+        const family = document.getElementById("p-family").value;
+        const role = document.getElementById("p-role").value;
+        const nights = Math.max(0, Number(document.getElementById("p-nights").value) || 0);
+        if (!name) return;
+        appState.participants.push({
+          id: "p_" + Date.now(),
+          name,
+          family,
+          role,
+          nights
+        });
+        document.getElementById("p-name").value = "";
+        saveState();
+        renderAll();
+        showToast(`${name} tilføjet under ${family}.`);
+      });
+
+      document.getElementById("participants-tbody").addEventListener("change", (e) => {
+        const id = e.target.dataset.id;
+        const p = appState.participants.find(x => x.id === id);
+        if (!p) return;
+        if (e.target.classList.contains("p-fam-sel")) p.family = e.target.value;
+        if (e.target.classList.contains("p-role-sel")) p.role = e.target.value;
+        if (e.target.classList.contains("p-nights-inp")) p.nights = Math.max(0, Number(e.target.value) || 0);
+        saveState();
+        renderAll();
+      });
+
+      document.getElementById("participants-tbody").addEventListener("click", (e) => {
+        const btn = e.target.closest(".p-del-btn");
+        if (!btn) return;
+        appState.participants = appState.participants.filter(x => x.id !== btn.dataset.id);
+        saveState();
+        renderAll();
+        showToast("Deltager fjernet.");
+      });
+
+      // Shopping: Add, Filter, Inline Edit
+      document.getElementById("add-shopping-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = document.getElementById("s-name").value.trim();
+        const category = document.getElementById("s-cat").value || "Ingen kategori";
+        const qty = Math.max(0, Number(document.getElementById("s-qty").value) || 1);
+        const unit = document.getElementById("s-unit").value.trim() || "stk";
+        const buyer = document.getElementById("s-buyer").value || "";
+        if (!name) return;
+
+        appState.shopping.unshift({
+          id: "s_" + Date.now(),
+          name,
+          category,
+          trust: "Manuelt tilføjet",
+          qty,
+          unit,
+          buyer,
+          bought: false
+        });
+        document.getElementById("s-name").value = "";
+        document.getElementById("s-cat").value = "Ingen kategori";
+        document.getElementById("s-buyer").value = "";
+        saveState();
+        renderAll();
+        showToast(`"${name}" tilføjet under ${category}.`);
+      });
+
+      document.getElementById("shopping-filters").addEventListener("click", (e) => {
+        const chip = e.target.closest(".chip");
+        if (!chip) return;
+        activeCategoryFilter = chip.dataset.cat;
+        renderShoppingTab();
+      });
+
+      document.getElementById("shopping-tbody").addEventListener("change", (e) => {
+        const id = e.target.dataset.id;
+        const item = appState.shopping.find(x => x.id === id);
+        if (!item) return;
+        if (e.target.classList.contains("s-bought-chk")) {
+          item.bought = e.target.checked;
+          if (item.bought && !item.buyer && activeFamily) {
+            item.buyer = activeFamily;
+          }
+        }
+        if (e.target.classList.contains("s-cat-sel")) item.category = e.target.value;
+        if (e.target.classList.contains("s-qty-inp")) item.qty = Math.max(0, Number(e.target.value) || 0);
+        if (e.target.classList.contains("s-buyer-sel")) item.buyer = e.target.value;
+        saveState();
+        renderAll();
+      });
+
+      document.getElementById("shopping-tbody").addEventListener("click", (e) => {
+        const btn = e.target.closest(".s-del-btn");
+        if (!btn) return;
+        appState.shopping = appState.shopping.filter(x => x.id !== btn.dataset.id);
+        saveState();
+        renderAll();
+      });
+
+      // Mealplan: Add, Edit, Delete
+      document.getElementById("add-day-btn").addEventListener("click", () => {
+        const n = appState.mealplan.length + 1;
+        appState.mealplan.push({
+          id: "d_" + Date.now(),
+          day: `Dag ${n}`,
+          breakfast: "Morgenmad",
+          lunch: "Frokost",
+          dinner: "Aftensmad",
+          family: activeFamily || "Vedbæk"
+        });
+        saveState();
+        renderAll();
+        showToast("Ny dag tilføjet til madplanen.");
+      });
+
+      document.getElementById("mealplan-tbody").addEventListener("change", (e) => {
+        const id = e.target.dataset.id;
+        const dayObj = appState.mealplan.find(x => x.id === id);
+        if (!dayObj) return;
+        if (e.target.classList.contains("m-inp")) {
+          dayObj[e.target.dataset.field] = e.target.value;
+        }
+        if (e.target.classList.contains("m-fam-sel")) {
+          dayObj.family = e.target.value;
+        }
+        saveState();
+        renderAll();
+      });
+
+      document.getElementById("mealplan-tbody").addEventListener("click", (e) => {
+        const btn = e.target.closest(".m-del-btn");
+        if (!btn) return;
+        appState.mealplan = appState.mealplan.filter(x => x.id !== btn.dataset.id);
+        saveState();
+        renderAll();
+      });
+
+      // Økonoma: Ref Days, Open Cells, Auto-Fit, Sync to Shopping
+      document.getElementById("ref-weighted-days").addEventListener("change", (e) => {
+        appState.refWeightedDays = Math.max(0.5, Number(e.target.value) || 58);
+        saveState();
+        renderAll();
+      });
+
+      document.getElementById("okonoma-tbody").addEventListener("change", (e) => {
+        const id = e.target.dataset.id;
+        const item = appState.okonoma.find(x => x.id === id);
+        if (!item) return;
+        if (e.target.classList.contains("o-inp")) {
+          const field = e.target.dataset.field;
+          item[field] = Number(e.target.value) || 0;
+        }
+        if (e.target.classList.contains("o-src-sel")) {
+          item.source = e.target.value;
+        }
+        saveState();
+        renderAll();
+      });
+
+      document.getElementById("okonoma-tbody").addEventListener("click", (e) => {
+        const btn = e.target.closest(".o-fit-btn");
+        if (!btn) return;
+        const item = appState.okonoma.find(x => x.id === btn.dataset.id);
+        if (!item) return;
+        const pStats = getParticipantStats();
+        const mealCounts = getMealCounts();
+        const calc = calcOkonomaRow(item, pStats.totalFactorSum, mealCounts, pStats.totalWeightedDays);
+        const denom = pStats.totalFactorSum * calc.meals;
+        if (denom > 0) {
+          const neededPerPerson = Math.max(0, (calc.scaledTarget - (Number(item.extra) || 0)) / denom);
+          item.perPerson = Math.round(neededPerPerson * 100) / 100;
+          saveState();
+          renderAll();
+          showToast(`Tilpassede ${item.name} til ${fmtNum(item.perPerson, 2)} ${item.unit}/pers.`);
+        }
+      });
+
+      document.getElementById("sync-okonoma-btn").addEventListener("click", () => {
+        const pStats = getParticipantStats();
+        const mealCounts = getMealCounts();
+        appState.okonoma.forEach(o => {
+          const calc = calcOkonomaRow(o, pStats.totalFactorSum, mealCounts, pStats.totalWeightedDays);
+          const roundedQty = Math.round(calc.calculated * 10) / 10;
+          const existing = appState.shopping.find(s => s.okonomaId === o.id || s.name.toLowerCase() === o.name.toLowerCase());
+          if (existing) {
+            existing.qty = roundedQty;
+            existing.unit = o.unit;
+            existing.trust = "Skaleret";
+          } else {
+            appState.shopping.unshift({
+              id: "s_" + Date.now() + "_" + o.id,
+              okonomaId: o.id,
+              name: o.name,
+              category: "Økonoma-varer",
+              trust: "Skaleret",
+              qty: roundedQty,
+              unit: o.unit,
+              buyer: "",
+              bought: false
+            });
+          }
+        });
+        saveState();
+        renderAll();
+        showToast("Indkøbslisten er opdateret med Økonoma-mængder!");
+      });
+
+      // Settlement: Expenses, Modregninger, Copy
+      document.getElementById("add-expense-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const desc = document.getElementById("exp-desc").value.trim();
+        const amount = Math.max(0, Number(document.getElementById("exp-amount").value) || 0);
+        const family = document.getElementById("exp-family").value;
+        const category = document.getElementById("exp-cat").value;
+        if (!desc || amount <= 0) return;
+
+        appState.expenses.unshift({
+          id: "e_" + Date.now(),
+          desc,
+          amount,
+          family,
+          category
+        });
+        document.getElementById("exp-desc").value = "";
+        document.getElementById("exp-amount").value = "";
+        saveState();
+        renderAll();
+        showToast(`Udlæg på ${fmtDKK(amount)} registreret for ${family}.`);
+      });
+
+      document.getElementById("expenses-tbody").addEventListener("click", (e) => {
+        const btn = e.target.closest(".exp-del-btn");
+        if (!btn) return;
+        appState.expenses = appState.expenses.filter(x => x.id !== btn.dataset.id);
+        saveState();
+        renderAll();
+      });
+
+      document.getElementById("add-mod-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const desc = document.getElementById("mod-desc").value.trim();
+        const amount = Math.max(0, Number(document.getElementById("mod-amount").value) || 0);
+        const family = document.getElementById("mod-family").value;
+        if (!desc || amount <= 0) return;
+
+        appState.modregninger.unshift({
+          id: "m_" + Date.now(),
+          desc,
+          amount,
+          family
+        });
+        document.getElementById("mod-desc").value = "";
+        document.getElementById("mod-amount").value = "";
+        saveState();
+        renderAll();
+        showToast(`Modregning på ${fmtDKK(amount)} tilføjet for ${family}.`);
+      });
+
+      document.getElementById("modregning-tbody").addEventListener("click", (e) => {
+        const btn = e.target.closest(".mod-del-btn");
+        if (!btn) return;
+        appState.modregninger = appState.modregninger.filter(x => x.id !== btn.dataset.id);
+        saveState();
+        renderAll();
+      });
+
+      document.getElementById("copy-settlement-btn").addEventListener("click", () => {
+        const s = calculateSettlement();
+        const lines = [
+          "JULEN 2026 - AFREGNING & MOBILEPAY",
+          `Samlede fællesudgifter: ${fmtDKK(s.totalSharedExpenses)} (${fmtNum(s.totalDays, 1)} mandedage = ${fmtDKK(s.costPerDay)}/dag)`,
+          "",
+          "MOBILEPAY-OVERFØRSLER:"
+        ];
+        if (!s.transfers.length) {
+          lines.push("Ingen overførsler nødvendige — alle er i 0,00 kr.");
+        } else {
+          s.transfers.forEach((t, idx) => {
+            lines.push(`${idx + 1}. ${t.from} -> ${t.to}: ${fmtDKK(t.amount)}`);
+          });
+        }
+        lines.push("", "STATUS PR. FAMILIE (SLUTSALDO = 0,00 KR.):");
+        s.rows.forEach(r => {
+          lines.push(`- ${r.family}: Andel ${fmtDKK(r.sharedCost + r.modCost)} | Betalt ${fmtDKK(r.paid)} | Slutsaldo ${fmtDKK(r.finalBalance)}`);
+        });
+
+        const text = lines.join("\n");
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand("copy");
+          showToast("Afregningen er kopieret til udklipsholder!");
+        } catch (err) {
+          showToast("Kunne ikke kopiere automatisk.");
+        }
+        document.body.removeChild(ta);
+      });
+
+      // Initial Boot mod Cloudflare D1 session
+      (async function initApp() {
+        try {
+          const res = await fetch("/api/me", { credentials: "same-origin" });
+          if (res.ok) {
+            const me = await res.json();
+            if (me && me.family && FAMILIES.includes(me.family)) {
+              activeFamily = me.family;
+              selectedLoginFamily = me.family;
+              await fetchRemoteState();
+            }
+          }
+        } catch (err) {
+          // Ikke logget ind eller offline
+        }
+        if (activeFamily) syncFamilyDropdowns();
+        renderAll();
+      })();
+    })();
+  </script>
 </body>
 </html>
