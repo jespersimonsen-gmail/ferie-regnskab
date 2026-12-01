@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fælles Ferie & Afregning</title>
+  <style>
+    :root {
+      --bg: #f6f5f0;
+      --surface: #ffffff;
+      --surface-2: #f0eee7;
+      --text: #18201c;
+      --muted: #5c6660;
+      --border: #dfe2da;
+      --accent: #1d5c46;
+      --accent-soft: #e6f1ec;
+      --warn: #8a5300;
+      --warn-soft: #fff4df;
+      --danger: #9e2a2b;
+      --danger-soft: #fdecec;
+      --ok: #1b6b3a;
+      --ok-soft: #e4f5ea;
+      --radius: 12px;
+      --shadow: 0 1px 3px rgba(16, 24, 20, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 1.35rem;
+    }
+
+    h2 {
+      margin: 0 0 10px 0;
+      font-size: 1.1rem;
+    }
+
+    .muted { color: var(--muted); font-size: 0.9rem; }
+
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 12px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px;
+    }
+
+    .stat {
+      background: var(--surface-2);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    .stat .label { font-size: 0.78rem; color: var(--muted); }
+    .stat .val { font-size: 1.15rem; font-weight: 700; margin-top: 2px; }
+
+    input, select, button {
+      font: inherit;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      background: var(--surface);
+      color: var(--text);
+    }
+
+    input[type="number"] { width: 88px; }
+    input[type="text"], input[type="password"] { min-width: 150px; }
+
+    button {
+      cursor: pointer;
+      background: var(--surface-2);
+      font-weight: 500;
+    }
+
+    button.primary {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    button.small {
+      padding: 5px 8px;
+      font-size: 0.85rem;
+    }
+
+    button:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    /* Sticky fanebjælke */
+    .tabs-sticky {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(246, 245, 240, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 8px 0;
+      margin-bottom: 14px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+
+    .tab-btn {
+      white-space: nowrap;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 999px;
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 8px 6px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    th { color: var(--muted); font-size: 0.8rem; font-weight: 600; }
+
+    .table-wrap { overflow-x: auto; }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+    }
+
+    .badge.ok { background: var(--ok-soft); color: var(--ok); }
+    .badge.warn { background: var(--warn-soft); color: var(--warn); }
+    .badge.danger { background: var(--danger-soft); color: var(--danger); }
+    .badge.neutral { background: var(--surface-2); color: var(--muted); }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      background: var(--surface-2);
+    }
+
+    .login-box {
+      max-width: 420px;
+      margin: 48px auto;
+    }
+
+    .error-text {
+      color: var(--danger);
+      font-size: 0.88rem;
+      margin-top: 8px;
+    }
+
+    .done-label {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div id="app" class="container">Indlæser...</div>
+
+  <script>
+    const FAMILIES = ["Vedbæk", "Ålborg", "Følle", "Hørsholm", "Lisbjerg"];
+    const CATEGORIES = ["Ingen kategori", "Mad & Brød", "Drikkevarer", "Husholdning & Køkken", "Andet"];
+    const MEAL_SOURCES = [
+      { value: "fixed", label: "Fast antal" },
+      { value: "days", label: "Dage i madplan" },
+      { value: "breakfast", label: "Morgenmad" },
+      { value: "lunch", label: "Frokost" },
+      { value: "dinner", label: "Aftensmad" }
+    ];
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const PROJECT_ID = (urlParams.get("project") || "julen-2026").trim();
+
+    function getDefaultState() {
+      return {
+        tripTitle: "Julen 2026 — Juleferie & Afregning",
+        referenceWeightedDays: 58,
+        activeTab: "overnatninger",
+        shoppingFilter: "Alle",
+        participants: [
+          { id: "p1", name: "Vedbæk", nights: 4, adults: 2, olderKids: 2, youngerKids: 1, toddlers: 0, adjustment: 0 },
+          { id: "p2", name: "Ålborg", nights: 4, adults: 2, olderKids: 1, youngerKids: 1, toddlers: 0, adjustment: 0 },
+          { id: "p3", name: "Følle", nights: 4, adults: 2, olderKids: 0, youngerKids: 2, toddlers: 0, adjustment: 0 },
+          { id: "p4", name: "Hørsholm", nights: 4, adults: 2, olderKids: 1, youngerKids: 0, toddlers: 1, adjustment: 0 },
+          { id: "p5", name: "Lisbjerg", nights: 4, adults: 2, olderKids: 0, youngerKids: 1, toddlers: 0, adjustment: 0 }
+        ],
+        meals: [
+          { id: "m1", day: "Dag 1", type: "Aftensmad", title: "Juleaften / flæskesteg eller and" },
+          { id: "m2", day: "Dag 2", type: "Morgenmad", title: "Morgenbord med rundstykker & rugbrød" },
+          { id: "m3", day: "Dag 2", type: "Frokost", title: "1. juledags frokostbord" },
+          { id: "m4", day: "Dag 2", type: "Aftensmad", title: "Pasta & nem aftensmad" },
+          { id: "m5", day: "Dag 3", type: "Morgenmad", title: "Morgenmad & kaffe" },
+          { id: "m6", day: "Dag 3", type: "Aftensmad", title: "Medister, kartofler & grønt" },
+          { id: "m7", day: "Dag 4", type: "Morgenmad", title: "Afrejsemorgenmad" }
+        ],
+        okonoma: [
+          { id: "o1", name: "Rugbrød", unitLabel: "skiver", category: "Mad & Brød", mealSource: "lunch", unitPerFactor: 1.15, meals: 3, extra: 0, rawRef2024: 76, price: 24 },
+          { id: "o2", name: "Smør", unitLabel: "g", category: "Mad & Brød", mealSource: "days", unitPerFactor: 19, meals: 4, extra: 0, rawRef2024: 1200, price: 32 },
+          { id: "o3", name: "Boller", unitLabel: "stk.", category: "Mad & Brød", mealSource: "breakfast", unitPerFactor: 1.24, meals: 3, extra: 0, rawRef2024: 47, price: 28 },
+          { id: "o4", name: "Pasta", unitLabel: "g", category: "Mad & Brød", mealSource: "fixed", unitPerFactor: 25.75, meals: 1, extra: 0, rawRef2024: 1650, price: 18 },
+          { id: "o5", name: "Medister", unitLabel: "g", category: "Mad & Brød", mealSource: "fixed", unitPerFactor: 12.88, meals: 1, extra: 0, rawRef2024: 800, price: 45 },
+          { id: "o6", name: "Sodavand", unitLabel: "dåser/fl.", category: "Drikkevarer", mealSource: "days", unitPerFactor: 1.03, meals: 4, extra: 0, rawRef2024: 61, price: 6 },
+          { id: "o7", name: "Juice", unitLabel: "L", category: "Drikkevarer", mealSource: "breakfast", unitPerFactor: 0.15, meals: 3, extra: 0, rawRef2024: 8.5, price: 16 },
+          { id: "o8", name: "Vin", unitLabel: "fl.", category: "Drikkevarer", mealSource: "dinner", unitPerFactor: 0.1, meals: 3, extra: 0, rawRef2024: 3, price: 65 },
+          { id: "o9", name: "Fløde", unitLabel: "dl", category: "Mad & Brød", mealSource: "dinner", unitPerFactor: 0.77, meals: 3, extra: 0, rawRef2024: 5, price: 14 }
+        ],
+        shopping: [
+          { id: "s1", name: "Rugbrød (76,5 skiver)", qty: "76,5", category: "Mad & Brød", checked: false, source: "Økonoma", calibrated: true },
+          { id: "s2", name: "Smør (1.250 g)", qty: "1.250 g", category: "Mad & Brød", checked: false, source: "Økonoma", calibrated: true },
+          { id: "s3", name: "Boller (81,6 stk.)", qty: "81,6", category: "Mad & Brød", checked: false, source: "Økonoma", calibrated: true },
+          { id: "s4", name: "Pasta (1.700 g)", qty: "1.700 g", category: "Mad & Brød", checked: false, source: "Økonoma", calibrated: true },
+          { id: "s5", name: "Medister (850 g)", qty: "850 g", category: "Mad & Brød", checked: false, source: "Økonoma", calibrated: true },
+          { id: "s6", name: "Sodavand (68 stk.)", qty: "68", category: "Drikkevarer", checked: false, source: "Økonoma", calibrated: true },
+          { id: "s7", name: "Juice (10,2 L)", qty: "10,2 L", category: "Drikkevarer", checked: false, source: "Økonoma", calibrated: true },
+          { id: "s8", name: "Vin (6,8 fl.)", qty: "6,8 fl.", category: "Drikkevarer", checked: false, source: "Økonoma", calibrated: true },
+          { id: "s9", name: "Fløde (5,1 dl)", qty: "5,1 dl", category: "Mad & Brød", checked: false, source: "Økonoma", calibrated: true },
+          { id: "s10", name: "Fryseposer", qty: "1 rl", category: "Husholdning & Køkken", checked: false, source: "Huskeliste", calibrated: false },
+          { id: "s11", name: "Affaldsposer", qty: "1 rl", category: "Husholdning & Køkken", checked: false, source: "Huskeliste", calibrated: false },
+          { id: "s12", name: "Affaldssække", qty: "1 rl", category: "Husholdning & Køkken", checked: false, source: "Huskeliste", calibrated: false },
+          { id: "s13", name: "Stanniol", qty: "1 rl", category: "Husholdning & Køkken", checked: false, source: "Huskeliste", calibrated: false },
+          { id: "s14", name: "Madfilm", qty: "1 rl", category: "Husholdning & Køkken", checked: false, source: "Huskeliste", calibrated: false },
+          { id: "s15", name: "Alubakker til under ænder", qty: "4 stk.", category: "Husholdning & Køkken", checked: false, source: "Huskeliste", calibrated: false },
+          { id: "s16", name: "Kaffefiltre", qty: "1 pk", category: "Husholdning & Køkken", checked: false, source: "Huskeliste", calibrated: false },
+          { id: "s17", name: "Groft salt / peber", qty: "1 sæt", category: "Mad & Brød", checked: false, source: "Huskeliste", calibrated: false },
+          { id: "s18", name: "Toiletpapir", qty: "1 pk", category: "Husholdning & Køkken", checked: false, source: "Huskeliste", calibrated: false },
+          { id: "s19", name: "Hvedemel", qty: "1 kg", category: "Mad & Brød", checked: false, source: "Huskeliste", calibrated: false },
+          { id: "s20", name: "Kanel", qty: "1 glas", category: "Mad & Brød", checked: false, source: "Huskeliste", calibrated: false },
+          { id: "s21", name: "Gær", qty: "2 pk", category: "Mad & Brød", checked: false, source: "Huskeliste", calibrated: false },
+          { id: "s22", name: "Sukker", qty: "1 kg", category: "Mad & Brød", checked: false, source: "Huskeliste", calibrated: false },
+          { id: "s23", name: "Neutral olie", qty: "1 fl.", category: "Mad & Brød", checked: false, source: "Huskeliste", calibrated: false },
+          { id: "s24", name: "Olivenolie", qty: "1 fl.", category: "Mad & Brød", checked: false, source: "Huskeliste", calibrated: false }
+        ],
+        expenses: [
+          { id: "e1", title: "Indkøb hos Rema/Netto", amount: 1850, paidBy: "Vedbæk" },
+          { id: "e2", title: "Ænder & flæskesteg", amount: 1420, paidBy: "Ålborg" }
+        ],
+        newShoppingName: "",
+        newShoppingQty: "",
+        newShoppingCategory: "Ingen kategori",
+        newExpenseTitle: "",
+        newExpenseAmount: "",
+        newExpensePaidBy: "Vedbæk"
+      };
+    }
+
+    const ui = {
+      user: null,
+      authChecked: false,
+      loginFamily: FAMILIES[0],
+      loginPassword: "",
+      loginError: "",
+      loggingIn: false,
+      state: getDefaultState(),
+      syncStatus: "Klar",
+      lastSavedAt: null,
+      saveTimer: null
+    };
+
+    function cacheKey() {
+      return `ferie_cache_${PROJECT_ID}`;
+    }
+
+    function saveLocalCache() {
+      try {
+        localStorage.setItem(cacheKey(), JSON.stringify(ui.state));
+      } catch {}
+    }
+
+    function loadLocalCache() {
+      try {
+        const raw = localStorage.getItem(cacheKey());
+        if (!raw) return null;
+        return { ...getDefaultState(), ...JSON.parse(raw) };
+      } catch {
+        return null;
+      }
+    }
+
+    function getParticipantFactor(p) {
+      const weightSum =
+        (Number(p.adults) || 0) * 1.0 +
+        (Number(p.olderKids) || 0) * 0.75 +
+        (Number(p.youngerKids) || 0) * 0.5 +
+        (Number(p.toddlers) || 0) * 0.0;
+      return weightSum * (Number(p.nights) || 0);
+    }
+
+    function getTotals() {
+      const totalWeightedDays = ui.state.participants.reduce((acc, p) => acc + getParticipantFactor(p), 0);
+      const totalPeople = ui.state.participants.reduce(
+        (acc, p) => acc + (Number(p.adults) || 0) + (Number(p.olderKids) || 0) + (Number(p.youngerKids) || 0) + (Number(p.toddlers) || 0),
+        0
+      );
+      const totalExpenses = ui.state.expenses.reduce((acc, e) => acc + (Number(e.amount) || 0), 0);
+      return { totalWeightedDays, totalPeople, totalExpenses };
+    }
+
+    function getMealCountBySource(source) {
+      if (source === "days") {
+        const uniqueDays = new Set(ui.state.meals.map((m) => (m.day || "").trim()).filter(Boolean));
+        return Math.max(1, uniqueDays.size);
+      }
+      if (source === "breakfast") {
+        return Math.max(1, ui.state.meals.filter((m) => m.type === "Morgenmad").length);
+      }
+      if (source === "lunch") {
+        return Math.max(1, ui.state.meals.filter((m) => m.type === "Frokost").length);
+      }
+      if (source === "dinner") {
+        return Math.max(1, ui.state.meals.filter((m) => m.type === "Aftensmad").length);
+      }
+      return null;
+    }
+
+    function getEffectiveMeals(item) {
+      const linked = getMealCountBySource(item.mealSource);
+      return linked !== null ? linked : Math.max(0, Number(item.meals) || 0);
+    }
+
+    function getOkonomaCalc(item, totalWeightedDays) {
+      const mealsCount = getEffectiveMeals(item);
+      const unit = Number(item.unitPerFactor) || 0;
+      const extra = Number(item.extra) || 0;
+      const calcQty = totalWeightedDays * unit * mealsCount + extra;
+
+      const refDays = Math.max(1, Number(ui.state.referenceWeightedDays) || 1);
+      const scaledTarget = (Number(item.rawRef2024) || 0) * (totalWeightedDays / refDays);
+
+      let diffPct = null;
+      if (scaledTarget > 0) {
+        diffPct = ((calcQty - scaledTarget) / scaledTarget) * 100;
+      }
+
+      return { mealsCount, calcQty, scaledTarget, diffPct };
+    }
+
+    function getSettlement() {
+      const { totalWeightedDays, totalExpenses } = getTotals();
+      const rows = ui.state.participants.map((p) => {
+        const factor = getParticipantFactor(p);
+        const share = totalWeightedDays > 0 ? (totalExpenses * factor) / totalWeightedDays : 0;
+        const paid = ui.state.expenses
+          .filter((e) => e.paidBy === p.name)
+          .reduce((sum, e) => sum + (Number(e.amount) || 0), 0);
+        const adj = Number(p.adjustment) || 0;
+        // Positiv saldo = skal have penge tilbage; negativ saldo = skal betale
+        const net = paid - (share + adj);
+        return { name: p.name, factor, share, paid, adj, net };
+      });
+
+      const debtors = rows
+        .filter((r) => r.net < -0.005)
+        .map((r) => ({ name: r.name, amount: Math.abs(r.net) }))
+        .sort((a, b) => b.amount - a.amount);
+
+      const creditors = rows
+        .filter((r) => r.net > 0.005)
+        .map((r) => ({ name: r.name, amount: r.net }))
+        .sort((a, b) => b.amount - a.amount);
+
+      const transfers = [];
+      let i = 0, j = 0;
+      while (i < debtors.length && j < creditors.length) {
+        const amt = Math.min(debtors[i].amount, creditors[j].amount);
+        if (amt > 0.01) {
+          transfers.push({ from: debtors[i].name, to: creditors[j].name, amount: amt });
+        }
+        debtors[i].amount -= amt;
+        creditors[j].amount -= amt;
+        if (debtors[i].amount <= 0.005) i++;
+        if (creditors[j].amount <= 0.005) j++;
+      }
+
+      const sumNet = rows.reduce((acc, r) => acc + r.net, 0);
+      return { rows, transfers, sumNet };
+    }
+
+    async function apiRequest(path, options = {}) {
+      const res = await fetch(path, {
+        credentials: "include",
+        headers: { "Content-Type": "application/json", ...(options.headers || {}) },
+        ...options
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        const err = new Error(data.error || `HTTP ${res.status}`);
+        err.status = res.status;
+        throw err;
+      }
+      return data;
+    }
+
+    async function checkSessionAndLoadState() {
+      try {
+        const me = await apiRequest("/api/me");
+        ui.user = me.family;
+        ui.state.newExpensePaidBy = me.family;
+      } catch (err) {
+        if (err.status === 401) {
+          ui.user = null;
+          ui.authChecked = true;
+          render();
+          return;
+        }
+        // Hvis vi kører offline/uden Worker endnu, vis login-fejl eller info
+        ui.user = null;
+        ui.authChecked = true;
+        render();
+        return;
+      }
+
+      ui.authChecked = true;
+      ui.syncStatus = "Henter fra D1...";
+      render();
+
+      try {
+        const remote = await apiRequest(`/api/state?projectId=${encodeURIComponent(PROJECT_ID)}`);
+        if (remote.exists && remote.state) {
+          ui.state = { ...getDefaultState(), ...remote.state };
+          ui.lastSavedAt = remote.updatedAt;
+          ui.syncStatus = `Synkroniseret (v${remote.version} · ${remote.updatedBy})`;
+          saveLocalCache();
+        } else {
+          const cached = loadLocalCache();
+          if (cached) ui.state = cached;
+          ui.syncStatus = "Ny database-tilstand (ikke gemt i D1 endnu)";
+        }
+      } catch {
+        const cached = loadLocalCache();
+        if (cached) ui.state = cached;
+        ui.syncStatus = "Kun lokal cache (kunne ikke nå D1)";
+      }
+      render();
+    }
+
+    async function persistToCloudflare(immediate = false) {
+      saveLocalCache();
+      if (!ui.user) return;
+
+      if (ui.saveTimer) {
+        clearTimeout(ui.saveTimer);
+        ui.saveTimer = null;
+      }
+
+      const runSave = async () => {
+        ui.syncStatus = "Gemmer i D1...";
+        renderSyncBadgeOnly();
+        try {
+          const res = await apiRequest(`/api/state?projectId=${encodeURIComponent(PROJECT_ID)}`, {
+            method: "PUT",
+            body: JSON.stringify({
+              name: ui.state.tripTitle,
+              state: ui.state
+            })
+          });
+          ui.lastSavedAt = res.updatedAt;
+          ui.syncStatus = `Gemt i D1 (v${res.version} · ${res.updatedBy})`;
+        } catch (err) {
+          ui.syncStatus = err.status === 401 ? "Session udløbet — log ind igen" : "Fejl ved gem til D1";
+        }
+        renderSyncBadgeOnly();
+      };
+
+      if (immediate) {
+        await runSave();
+      } else {
+        ui.saveTimer = setTimeout(runSave, 500);
+      }
+    }
+
+    function renderSyncBadgeOnly() {
+      c
